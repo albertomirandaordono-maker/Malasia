@@ -57,6 +57,8 @@ h3{margin:0 0 8px;font-size:16px}
 .wx .temp{font-weight:800;font-size:22px;line-height:1;white-space:nowrap}
 .wx .loc{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:600;color:var(--mute);flex:1 0 auto;white-space:nowrap}
 .wx .loc svg{flex:none;color:var(--c)}
+.wx .rain{font-size:14px;font-weight:700;color:var(--blue);white-space:nowrap}
+.wx .src{flex-basis:100%;font-size:11px;color:var(--mute);margin-top:-4px}
 .wx .wear{flex-basis:100%;font-size:20px;letter-spacing:2px;white-space:nowrap}
 .sched{list-style:none;margin:0;padding:0}
 .sched>li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -504,11 +506,16 @@ function head(){
   ?`<button class="stop" role="tab" style="--c:#0f4c5c" aria-selected="${sel(o)}" data-i="-1"><div class="dot"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg></div><b>${t('Todos|全部')}</b></button>`
   :`<button class="stop" role="tab" style="--c:${C[o.x.c]}" aria-selected="${sel(o)}" data-i="${o.i}"><div class="dot">${o.x.n}</div><b>${t(o.x.w)}</b><span>${t(o.x.city)}</span>${o.i===ti?`<em class="today">${t(UI.today)}</em>`:''}</button>`).join('');
 }
-function wxHTML(k,city){const w=WX[k];return `<div class="wx" aria-label="${t(w.d)} ${t(w.w)}"><span class="wi">${w.i}</span><span class="temp">${w.lo}–${w.hi}°</span><span class="loc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${t(city||w.c)}</span><span class="wear" title="${t(w.w)}">${w.e}</span></div>`}
+const LOC={sg:[1.30,103.85,15],mel:[2.196,102.248,10],kl:[3.157,101.712,60],gen:[3.423,101.793,1800]};
+let FC=null;try{FC=JSON.parse(localStorage.getItem('mys-fc'))}catch(_){}
+const wIcon=c=>c<=0?'☀️':c<=2?'🌤️':c===3?'☁️':c<=48?'🌫️':c<=57?'🌦️':c<=67?'🌧️':c<=79?'🌧️':c<=82?'🌦️':'⛈️';
+function loadFC(){if(FC&&Date.now()-FC.t<3*3600e3)return;const ks=Object.keys(LOC),q=i=>ks.map(k=>LOC[k][i]).join(',');
+ fetch(`https://api.open-meteo.com/v1/forecast?latitude=${q(0)}&longitude=${q(1)}&elevation=${q(2)}&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max&timezone=Asia%2FKuala_Lumpur&forecast_days=16`).then(r=>r.ok?r.json():Promise.reject()).then(j=>{j=[].concat(j);const d={};ks.forEach((k,n)=>{const x=j[n].daily;d[k]={};x.time.forEach((day,i)=>{if(x.temperature_2m_max[i]!=null)d[k][day]=[Math.round(x.temperature_2m_min[i]),Math.round(x.temperature_2m_max[i]),x.weather_code[i],x.precipitation_probability_max[i]]})});FC={t:Date.now(),d};try{localStorage.setItem('mys-fc',JSON.stringify(FC))}catch(_){}if(view()==='itinerario')render()}).catch(()=>{})}
+function wxHTML(k,city,day){const w=WX[k],f=FC&&FC.d[k]&&FC.d[k][day];const lo=f?f[0]:w.lo,hi=f?f[1]:w.hi,ic=f?wIcon(f[2]):w.i;return `<div class="wx" aria-label="${t(w.d)} ${t(w.w)}"><span class="wi">${ic}</span><span class="temp">${lo}–${hi}°</span>${f&&f[3]!=null?`<span class="rain">💧${f[3]}%</span>`:''}<span class="loc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${t(city||w.c)}</span><span class="wear" title="${t(w.w)}">${w.e}</span><small class="src">${f?t('Previsión real|实时预报'):t('Clima típico · previsión real en unos días|典型气候 · 几天后显示实时预报')}</small></div>`}
 function packHTML(x){
  const all=PACK.flatMap((g,gi)=>g[1].map((_,j)=>'p'+gi+'-'+j)),n=all.filter(id=>st.packed[id]).length;
  return `<div style="--c:${C[x.c]}"><div class="dh"><span class="pill">${L?`12月${x.n}日 ${t(x.w)}`:`${t(x.w)} ${x.n} dic`}</span><h2>${t(x.title)}</h2></div>
- ${wxHTML(x.wx,x.city)}
+ ${wxHTML(x.wx,x.city,x.d)}
  <p class="sub">${t(UI.packt)}</p>
  <div class="prog"><b style="width:${(n/all.length*100).toFixed(1)}%"></b></div>
  <p class="k">${n} / ${all.length} ${t(UI.packed)} · ${db?t(UI.saved):t(UI.local)}</p>
@@ -520,7 +527,7 @@ function dayHTML(){
  const [b,a]=dayTotals(cur);
  return `<div class="day" style="--c:${C[x.c]}"><section>
   <div class="dh"><span class="pill">${L?`12月${x.n}日 ${t(x.w)}`:`${t(x.w)} ${x.n} dic`}</span><h2>${t(x.title)}</h2></div>
-  ${wxHTML(x.wx,x.city)}
+  ${wxHTML(x.wx,x.city,x.d)}
   <ol class="sched">${x.s.map((r,j)=>{const p=P[r[5]],id='d'+cur+'-'+j,av=st.act[id]??'',an=num(av);return `<li><span class="t">${r[0]}</span><div class="what"><b>${t(r[1])}</b>${r[2]?`<p>${t(r[2])}</p>`:''}${r[3]?`<span class="tag ${r[4]||''}">${t(r[3])}</span>`:''}${docBtn(r[7])}${r[8]?optBox(r[8]):''}${p?placeBox(r[5],p):''}<div class="money"><span class="bud">${t(UI.bud)} ${rm(r[6]||0)} <span class="sgd">≈ ${sg((r[6]||0)/RATE)}</span></span><label>${t(UI.act)} RM <input id="${id}" data-a="${id}" inputmode="decimal" value="${av}" aria-label="${t(UI.act)} ${t(r[1])}"></label>${an!=null?`<span class="sgd">≈ ${sg(an/RATE)}</span>`:''}</div></div></li>`}).join('')}</ol>
   <p class="k" style="margin-top:12px"><b>${t(UI.bud)}</b> ${rm(b)} (≈ ${sg(b/RATE)}) · <b>${t(UI.act)}</b> ${rm(a)} (≈ ${sg(a/RATE)})</p>
   <div class="nav"><button id="prev">${t(UI.prev)}</button><button id="next" ${cur===D.length-1?'disabled':''}>${t(UI.nextd)}</button></div>
@@ -643,7 +650,7 @@ V.addEventListener('change',e=>{
 V.addEventListener('focusout',()=>{if(pending)setTimeout(()=>{const a=document.activeElement;if(!(a&&a.tagName==='INPUT'))render()},0)});
 document.addEventListener('keydown',e=>{if(view()!=='itinerario'||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
-render();
+render();loadFC();
 {const sp=document.getElementById('splash'),t0=performance.now();const hide=()=>setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)},Math.max(0,1400-(performance.now()-t0)));document.fonts&&document.fonts.ready?document.fonts.ready.then(hide):hide()}
 {const tb=document.getElementById('tabs'),top=document.getElementById('routeWrap'),pill=document.getElementById('daypill');let ly=scrollY,acc=0,mv=0,lock=0;
 const setTop=h=>{top.classList.toggle('hid',h);if(h){const x=D[cur];pill.style.setProperty('--c',C[x.c]);pill.innerHTML=`<span class="dn">${x.n}</span>${t(x.w)} · ${t(x.city)}<i aria-hidden="true"></i>`}pill.classList.toggle('on',h)};
