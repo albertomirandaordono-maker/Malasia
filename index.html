@@ -160,6 +160,15 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .tabbar a[aria-current=page]{color:#0f4c5c}
 @media(prefers-color-scheme:dark){.tabbar a[aria-current=page]{color:#5fb3c6}}
 .tabbar button b{font-size:15px;font-weight:800;color:var(--ink);border:1.8px solid var(--mute);border-radius:8px;padding:3px 6px}
+
+#wxfx{position:fixed;inset:0;z-index:90;opacity:0;transition:opacity .35s ease;pointer-events:none}
+#wxfx.on{opacity:1;pointer-events:auto}
+#wxfx canvas{position:absolute;inset:0;width:100%;height:100%}
+#wxfx .cap{position:absolute;left:0;right:0;bottom:calc(18% + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35);padding:0 24px;transform:translateY(12px);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#wxfx.on .cap{transform:none}
+#wxfx .cap b{display:block;font:800 64px/1 Figtree,system-ui,sans-serif;letter-spacing:-.03em}
+#wxfx .cap span{display:block;margin-top:10px;font:600 15px/1.3 Figtree,"Noto Sans SC",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+#wxfx .cap i{display:block;margin-top:8px;font:400 16px/1.4 Figtree,"Noto Sans SC",system-ui,sans-serif;font-style:normal;opacity:.9}
 @media(prefers-reduced-motion:reduce){#splash{transition:none}.dot,.prog b{transition:none}}
 </style>
 
@@ -172,6 +181,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 
 <footer class="band foot"><div class="wrap" id="foot"></div></footer>
 <nav class="tabbar" id="tabs"></nav>
+<div id="wxfx" aria-hidden="true"><canvas></canvas><div class="cap"></div></div>
 
 <script>
 {
@@ -454,7 +464,57 @@ function budHTML(){
 }
 function view(){const h=(location.hash||'#itinerario').slice(1);return ['itinerario','sitios','presupuesto'].includes(h)?h:'itinerario'}
 function render(){pending=false;head();const v=view();document.getElementById('view').innerHTML=v==='itinerario'?dayHTML():v==='sitios'?placesHTML():budHTML()}
-function go(i){cur=Math.max(0,Math.min(D.length-1,i));render();window.scrollTo({top:0,behavior:'smooth'})}
+
+// ---- Animación del tiempo a pantalla completa al cambiar de día ----
+const FX={
+ sg:{sky:['#ffcf7a','#f59e5b','#2f8fb3'],sun:1,clouds:3,cloudCol:'255,255,255',rain:40,drop:'rgba(255,255,255,.55)'},
+ mel:{sky:['#ffe08a','#ffb04a','#e8743b'],sun:1.25,clouds:2,cloudCol:'255,248,235',rain:0,shimmer:1},
+ kl:{sky:['#4a5a73','#2c3a52','#1a2436'],sun:0,clouds:6,cloudCol:'70,82,104',rain:260,drop:'rgba(200,220,255,.6)',bolt:1},
+ gen:{sky:['#b9c8d2','#8fa6b4','#6b8597'],sun:0,clouds:0,rain:90,drop:'rgba(255,255,255,.45)',fog:1,hills:1}
+};
+let fxRun=0;
+function weatherFX(k){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const F=FX[k],w=WX[k];if(!F)return;
+ const box=document.getElementById('wxfx'),cv=box.querySelector('canvas'),cx=cv.getContext('2d');
+ const dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ box.querySelector('.cap').innerHTML=`<b>${w.lo}–${w.hi}°</b><span>${t(w.c)}</span><i>${t(w.d)}</i>`;
+ const id=++fxRun,t0=performance.now(),DUR=2600;
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ const clouds=Array.from({length:F.clouds},(_,i)=>({x:rnd(-.2,1)*W,y:rnd(.06,F.bolt?.32:.3)*H,s:rnd(.7,1.3)*(F.bolt?1.5:1),v:rnd(8,22)}));
+ const drops=Array.from({length:F.rain},()=>({x:rnd(0,W),y:rnd(-H,H),l:rnd(10,F.bolt?26:16),v:rnd(F.bolt?900:500,F.bolt?1300:800)}));
+ const fogs=F.fog?Array.from({length:6},(_,i)=>({y:H*(.25+i*.12),v:rnd(15,40)*(i%2?1:-1),o:rnd(.25,.45),x:rnd(0,W)})):[];
+ const flashes=F.bolt?[rnd(500,800),rnd(1500,1800)]:[];
+ function cloud(x,y,s,col,a){cx.fillStyle=`rgba(${col},${a})`;cx.beginPath();
+  [[0,0,40],[38,-18,46],[84,-4,38],[54,14,36],[18,14,32]].forEach(([dx,dy,r])=>{cx.moveTo(x+dx*s+r*s,y+dy*s);cx.arc(x+dx*s,y+dy*s,r*s,0,7)});cx.fill()}
+ let last=t0;
+ function frame(now){
+  if(id!==fxRun)return;
+  const e=now-t0,dt=Math.min(.05,(now-last)/1000);last=now;
+  const g=cx.createLinearGradient(0,0,0,H);F.sky.forEach((c,i)=>g.addColorStop(i/(F.sky.length-1),c));cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  if(F.sun){const sx=W*.7,sy=H*.22,r=Math.min(W,H)*.11*F.sun;
+   cx.save();cx.translate(sx,sy);cx.rotate(e/3000);cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=4;cx.lineCap='round';
+   for(let i=0;i<12;i++){cx.rotate(Math.PI/6);const p=1+.08*Math.sin(e/300+i);cx.beginPath();cx.moveTo(r*1.35,0);cx.lineTo(r*(1.75*p),0);cx.stroke()}
+   cx.restore();const sg2=cx.createRadialGradient(sx,sy,r*.2,sx,sy,r*3);sg2.addColorStop(0,'rgba(255,255,230,.55)');sg2.addColorStop(1,'rgba(255,255,230,0)');cx.fillStyle=sg2;cx.fillRect(0,0,W,H);
+   cx.fillStyle='#fff8dc';cx.beginPath();cx.arc(sx,sy,r,0,7);cx.fill()}
+  if(F.hills){cx.fillStyle='rgba(60,90,90,.55)';cx.beginPath();cx.moveTo(0,H*.62);for(let x=0;x<=W;x+=W/8)cx.lineTo(x,H*(.56+.06*Math.sin(x/W*7)));cx.lineTo(W,H);cx.lineTo(0,H);cx.fill();
+   cx.fillStyle='rgba(40,70,70,.7)';cx.beginPath();cx.moveTo(0,H*.72);for(let x=0;x<=W;x+=W/10)cx.lineTo(x,H*(.68+.05*Math.sin(x/W*11+1)));cx.lineTo(W,H);cx.lineTo(0,H);cx.fill()}
+  clouds.forEach(c=>{c.x+=c.v*dt;if(c.x>W+60)c.x=-200;cloud(c.x,c.y,c.s,F.cloudCol,F.bolt?.95:.92)});
+  if(F.rain){cx.strokeStyle=F.drop;cx.lineWidth=F.bolt?1.6:1.3;cx.beginPath();
+   drops.forEach(d=>{d.y+=d.v*dt;d.x-=d.v*dt*.12;if(d.y>H){d.y=rnd(-60,0);d.x=rnd(0,W*1.1)}const top=F.sg?0:0;if(!F.bolt&&!F.fog&&d.x>W*.55)return;cx.moveTo(d.x,d.y);cx.lineTo(d.x+d.l*.12,d.y-d.l)});cx.stroke()}
+  if(F.shimmer){cx.strokeStyle='rgba(255,255,255,.22)';cx.lineWidth=2;for(let i=0;i<7;i++){const y=H*(.55+i*.06);cx.beginPath();for(let x=0;x<=W;x+=8)cx.lineTo(x,y+4*Math.sin(x/28+e/220+i));cx.stroke()}}
+  fogs.forEach(f=>{f.x+=f.v*dt;const fg=cx.createLinearGradient(0,f.y-50,0,f.y+50);fg.addColorStop(0,'rgba(255,255,255,0)');fg.addColorStop(.5,`rgba(255,255,255,${f.o})`);fg.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=fg;cx.save();cx.translate((f.x%W),0);cx.fillRect(-W,f.y-50,W*3,100);cx.restore()});
+  flashes.forEach(fl=>{const d=e-fl;if(d>0&&d<260){const a=d<60?.85:d<120?.2:d<180?.6:.6*(1-(d-180)/80);cx.fillStyle=`rgba(255,255,255,${Math.max(0,a)})`;cx.fillRect(0,0,W,H);
+   if(d<180){cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();let x=W*(.3+(fl%1000)/2500),y=H*.25;cx.moveTo(x,y);while(y<H*.6){x+=rnd(-28,28);y+=rnd(20,45);cx.lineTo(x,y)}cx.stroke()}}});
+  if(e<DUR)requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+ box.classList.add('on');
+ const end=()=>{if(id!==fxRun)return;box.classList.remove('on');setTimeout(()=>{if(id===fxRun)fxRun++},400)};
+ clearTimeout(box._t);box._t=setTimeout(end,DUR-400);
+ box.onclick=end;
+}
+function go(i){const prev=cur;cur=Math.max(0,Math.min(D.length-1,i));if(cur!==prev)weatherFX(D[cur].wx);render();window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(b)go(+b.dataset.i)});
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button.lang');if(!b)return;L=L?0:1;try{localStorage.setItem('mys-lang',L)}catch(_){}render()});
 const V=document.getElementById('view');
