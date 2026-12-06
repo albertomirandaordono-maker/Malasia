@@ -149,6 +149,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .topbar .stop b{font-size:12px;font-weight:600;color:var(--mute)}
 .topbar .stop span{display:none}
 .topbar .stop{gap:3px;padding-bottom:0}
+.topbar .dot svg{display:block}
 .topbar .stop[aria-selected=true] .dot{background:var(--c);border-color:var(--c);color:#fff;transform:scale(1.08)}
 .topbar .stop[aria-selected=true] b{color:var(--ink);font-weight:800}
 .topbar .today{position:absolute;top:-2px;width:7px;height:7px;border-radius:50%;background:var(--red);font-size:0}
@@ -330,7 +331,7 @@ const D=[
 const FIXED=[['star','Star at KLCC','5 noches|5晚',520],['swiss','Swiss-Garden Melaka','1 noche|1晚',90],['bsg','Bus 707 Singapur → Malaca|707 巴士 新加坡 → 马六甲','',100],['bkl','Bus Malaca → KL|巴士 马六甲 → 吉隆坡','',30]];
 const RT=[[],['80 Dakota Crescent Singapore','Bugis MRT Station Exit A','Hatten Hotel Melaka','Swiss-Garden Hotel Melaka'],['Swiss-Garden Hotel Melaka','A Famosa Melaka','Melaka Sentral','Terminal Bersepadu Selatan','Star at KLCC Kuala Lumpur'],['Star at KLCC Kuala Lumpur','KL Bird Park','Kuala Lumpur Butterfly Park','KLCC Park'],['Star at KLCC Kuala Lumpur','Aquaria KLCC','Pavilion Kuala Lumpur','Jalan Alor'],['Star at KLCC Kuala Lumpur','Bukit Bintang Monorail Station','KL Sentral','KLCC Park'],['Star at KLCC Kuala Lumpur','Awana SkyWay Sky Sentral','SkyAvenue Genting','Star at KLCC Kuala Lumpur'],['Star at KLCC Kuala Lumpur','KLIA Terminal 2']];
 
-let cur=0,cur2='SGD',st={packed:{},act:{},fly:null},db=null,pending=false;
+let cur=0,fsel=-1,cur2='SGD',st={packed:{},act:{},fly:null},db=null,pending=false;
 try{const s=JSON.parse(localStorage.getItem('mys-state')||'null');if(s)st=Object.assign(st,s)}catch(e){}
 const now=new Date(),iso=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
 const ti=D.findIndex(x=>x.d===iso);if(ti>=0)cur=ti;
@@ -405,10 +406,17 @@ function head(){
  const v=view();
  const IC={'itinerario': '<svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="M5 8v8M10 6h10M10 12h10M10 18h10"/></svg>', 'sitios': '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>', 'presupuesto': '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 15h2"/></svg>'};
  document.getElementById('tabs').innerHTML=['itinerario','sitios','presupuesto'].map((k,i)=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${IC[k]}${t(UI.tabs[i])}</a>`).join('')+`<button class="lang" aria-label="Idioma / 语言"><b>${L?'ES':'中'}</b>${L?'Español':'中文'}</button>`;
- document.getElementById('routeWrap').hidden=v!=='itinerario';
- const n=D.length,w=100/n;
- document.getElementById('segs').innerHTML=D.slice(1).map((x,i)=>`<div class="seg2" style="left:${(i+.5)*w}%;width:${w}%;background:${C[x.c]};${i===0?'border-radius:5px 0 0 5px':''}${i===n-2?'border-radius:0 5px 5px 0':''}"></div>`).join('');
- document.getElementById('stops').innerHTML=D.map((x,i)=>`<button class="stop" role="tab" style="--c:${C[x.c]}" aria-selected="${i===cur}" data-i="${i}"><div class="dot">${x.n}</div><b>${t(x.w)}</b><span>${t(x.city)}</span>${i===ti?`<em class="today">${t(UI.today)}</em>`:''}</button>`).join('');
+ document.getElementById('routeWrap').hidden=v!=='itinerario'&&v!=='sitios';
+ const PL=v==='sitios';
+ // en Sitios: primero «Todos», luego los días con sitios (el 15 es solo maletas)
+ const items=PL?[{all:1},...D.map((x,i)=>({x,i})).filter(o=>!o.x.pack)]:D.map((x,i)=>({x,i}));
+ const n=items.length,w=100/n,first=PL?1:0;
+ document.getElementById('stops').style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+ document.getElementById('segs').innerHTML=items.slice(first+1).map((o,k)=>{const j=k+first;return `<div class="seg2" style="left:${(j+.5)*w}%;width:${w}%;background:${C[o.x.c]}"></div>`}).join('');
+ const sel=o=>PL?(o.all?fsel<0:o.i===fsel):o.i===cur;
+ document.getElementById('stops').innerHTML=items.map(o=>o.all
+  ?`<button class="stop" role="tab" style="--c:#0f4c5c" aria-selected="${sel(o)}" data-i="-1"><div class="dot"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg></div><b>${t('Todos|全部')}</b></button>`
+  :`<button class="stop" role="tab" style="--c:${C[o.x.c]}" aria-selected="${sel(o)}" data-i="${o.i}"><div class="dot">${o.x.n}</div><b>${t(o.x.w)}</b><span>${t(o.x.city)}</span>${o.i===ti?`<em class="today">${t(UI.today)}</em>`:''}</button>`).join('');
 }
 function wxHTML(k){const w=WX[k];return `<div class="wx"><div class="temp">${w.lo}–${w.hi} °C<small>${t(w.c)}</small></div><div><p>${t(w.d)}</p><p><b>${t(UI.wear)}:</b> ${t(w.w)}</p></div><p class="k">${t(UI.wx)}</p></div>`}
 function packHTML(x){
@@ -437,7 +445,10 @@ function dayHTML(){
  </aside></div>`;
 }
 function placesHTML(){
- return `<h2>${t(UI.pltitle)}</h2><p class="sub" style="margin-top:6px">${t(UI.plsub)}</p><div class="grid">${Object.entries(P).map(([pk,p])=>{const dd=D.find(x=>(x.s||[]).some(r=>P[r[5]]===p));return `<article class="place" style="--c:${dd?C[dd.c]:'var(--blue)'}"><figure><img src="img/${pk}.jpg" alt="${t(p.n)}" loading="lazy" width="720" height="432"><figcaption>© ${CR[pk]||'Wikimedia Commons'}</figcaption></figure><span class="when">${t(p.w)}</span><h3>${t(p.n)}</h3><p>${t(p.d)}</p>${facts(p)}${links(p)}</article>`}).join('')}</div>`;
+ const card=([pk,p])=>{const dd=D.find(x=>(x.s||[]).some(r=>P[r[5]]===p));return `<article class="place" style="--c:${dd?C[dd.c]:'var(--blue)'}"><figure><img src="img/${pk}.jpg" alt="${t(p.n)}" loading="lazy" width="720" height="432"><figcaption>© ${CR[pk]||'Wikimedia Commons'}</figcaption></figure><span class="when">${t(p.w)}</span><h3>${t(p.n)}</h3><p>${t(p.d)}</p>${facts(p)}${links(p)}</article>`};
+ if(fsel<0)return `<h2>${t(UI.pltitle)}</h2><p class="sub" style="margin-top:6px">${t(UI.plsub)}</p><div class="grid">${Object.entries(P).map(card).join('')}</div>`;
+ const x=D[fsel],keys=[...new Set(x.s.map(r=>r[5]).filter(k=>P[k]))];
+ return `<div style="--c:${C[x.c]}"><div class="dh"><span class="pill">${L?`12月${x.n}日 ${t(x.w)}`:`${t(x.w)} ${x.n} dic`}</span><h2>${t(x.title)}</h2></div><p class="sub">${keys.length} ${t(keys.length===1?'sitio|个景点':'sitios|个景点')}</p></div><div class="grid">${keys.map(k=>card([k,P[k]])).join('')}</div>`;
 }
 function budHTML(){
  const fixed=FIXED.reduce((s,f)=>s+f[3],0)+(num(st.fly)||0);
@@ -506,7 +517,7 @@ function weatherFX(k){
  clearTimeout(box._t);box._t=setTimeout(()=>{if(id===fxRun)box.classList.remove('on')},DUR-450);
 }
 function go(i){const prev=cur;cur=Math.max(0,Math.min(D.length-1,i));if(cur!==prev)weatherFX(D[cur].wx);render();window.scrollTo({top:0,behavior:'smooth'})}
-document.getElementById('stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(b)go(+b.dataset.i)});
+document.getElementById('stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;if(view()==='sitios'){fsel=+b.dataset.i;render();window.scrollTo({top:0,behavior:'smooth'})}else go(+b.dataset.i)});
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button.lang');if(!b)return;L=L?0:1;try{localStorage.setItem('mys-lang',L)}catch(_){}render()});
 const V=document.getElementById('view');
 V.addEventListener('click',e=>{const x=e.target;if(x.id==='prev')go(cur-1);if(x.id==='next')go(cur+1)});
