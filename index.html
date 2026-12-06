@@ -197,6 +197,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .pl>p,.pl>.facts,.pl>.links{margin-left:14px;margin-right:14px}
 .pl>p{margin-top:12px;color:var(--ink)!important}
 .pl>.links{margin-bottom:14px}
+.opts{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.opts li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.opts .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.opts b{display:block;font-size:15px;line-height:1.25}
+.opts small{display:block;font-size:13px;color:var(--mute)}
+.opts p{margin:4px 0 0!important;font-size:14px!important;color:var(--ink)!important}
+.opts .links{margin-top:6px}
+.opts .links a{min-height:32px;padding:4px 10px;font-size:13px}
 @media(prefers-reduced-motion:reduce){#splash{transition:none}.dot,.prog b{transition:none}}
 </style>
 
@@ -287,7 +295,10 @@ const D=[
   ['08:00','Bugis MRT, salida A|武吉士地铁站 A 出口','Desde la salida A, 300 m a pie hasta el mostrador de 707 en Queen Street Bus Terminal. Hay que hacer check-in 30 min antes.|从 A 出口步行300米到 Queen Street 巴士总站的 707 柜台，需提前30分钟办理登记。','','','bus707',0,'bus707'],
   ['08:30','Bus 707 a Malaca|707 巴士去马六甲','Asientos 3A, 3B y 3C. Frontera en Woodlands y Johor: bajáis con pasaportes.|座位 3A、3B、3C。在兀兰和柔佛过关，要带护照下车。','','','',0,'bus707'],
   ['13:15','Llegada a Hatten Square|抵达 Hatten Square','El bus os deja en Dataran Pahlawan, frente al Hatten Hotel.|巴士停在 Dataran Pahlawan，Hatten 酒店对面。','','','',0],
-  ['13:30','Comida en Mahkota Parade o Dataran Pahlawan|在 Mahkota Parade 或 Dataran Pahlawan 午餐','Los dos centros comerciales están junto a donde os deja el bus, con aire acondicionado. Opciones (mapa en «Dónde comer»): The Chicken Rice Shop (arroz con pollo, rápido y suave para los niños) o Nando’s (pollo a la parrilla, menú infantil), en Mahkota Parade; o Wong Kok Char Chan Teng (cafetería de Hong Kong, carta variada) en Dataran Pahlawan. Plan B: el patio de comidas de Mahkota Parade.|两个商场都在下车处旁边，有空调。可选（地图见「去哪吃」）：Mahkota Parade 的 The Chicken Rice Shop（鸡饭，上菜快，适合孩子）或 Nando’s（烤鸡，有儿童餐）；或 Dataran Pahlawan 的旺角茶餐厅（港式，选择多）。备选：Mahkota Parade 美食广场。','Con maletas: pedid mesa amplia|带着行李：要张大桌子','','mahkota',70],
+  ['13:30','Comida en Mahkota Parade o Dataran Pahlawan|在 Mahkota Parade 或 Dataran Pahlawan 午餐','Los dos centros comerciales están junto a donde os deja el bus, con aire acondicionado. Elegid una de estas opciones; si ninguna os convence, el patio de comidas de Mahkota Parade.|两个商场都在下车处旁边，有空调。从下面选一家；都不合适就去 Mahkota Parade 美食广场。','Con maletas: pedid mesa amplia|带着行李：要张大桌子','','',70,'',[
+   ['The Chicken Rice Shop','Mahkota Parade','Arroz con pollo: rápido y suave para los niños.|鸡饭：上菜快，适合孩子。','The Chicken Rice Shop Mahkota Parade Melaka'],
+   ['Nando’s','Mahkota Parade','Pollo a la parrilla, platos sencillos para compartir.|烤鸡，简单的菜适合分享。','Nandos Mahkota Parade Melaka'],
+   ['Wong Kok Char Chan Teng|旺角茶餐厅','Dataran Pahlawan','Cafetería de Hong Kong, carta muy variada y ambiente familiar.|港式茶餐厅，选择多，适合家庭。','Wong Kok Char Chan Teng Dataran Pahlawan Melaka']]],
   ['14:30','Grab al Swiss-Garden|搭 Grab 到 Swiss-Garden','Unos 10 min (RM 8–12). Piden un depósito de RM 100 con tarjeta y la tasa turística (RM 10).|约10分钟（RM 8–12）。需用信用卡付 RM 100 押金和旅游税 RM 10。','','','',12,'swiss'],
   ['15:00','Check-in y siesta|入住、午睡','Si la habitación no está lista, dejad las maletas en recepción.|房间未准备好就先把行李寄存在前台。','','','',0],
   ['16:30','Grab a la Plaza Holandesa|搭 Grab 到荷兰红屋广场','Unos 10 min (RM 8–12). La plaza es llana y perfecta para el carrito.|约10分钟（RM 8–12）。广场平坦，很适合推婴儿车。','','','dutch',10],
@@ -376,6 +387,7 @@ const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isNaN(n)
 const links=p=>`<div class="links">${p.buy?`<a class="buy" href="${p.buy}" target="_blank" rel="noopener">${t(UI.buy)}</a>`:''}<a href="${pics(p.q)}" target="_blank" rel="noopener">${t(UI.photos)}</a><a href="${map(p.q)}" target="_blank" rel="noopener">${t(UI.maps)}</a></div>`;
 const DOCN={bus707:'Billete bus 707|707 巴士票',buskl:'Billete bus a KL|去吉隆坡车票',swiss:'Reserva Swiss-Garden|Swiss-Garden 预订单',star:'Reserva Star at KLCC|Star at KLCC 预订单',plane:'Vuelo AK721|AK721 航班'};
 const docBtn=k=>{if(!k)return '';const h=HAVE.has(k);return `<button class="docbtn${h?'':' add'}" data-doc="${k}">${h?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>':'<b>＋</b>'}${h?'':t('Añadir|添加')+' '}${t(DOCN[k])}</button>`};
+const optBox=o=>`<ul class="opts">${o.map((x,i)=>`<li><span class="n">${i+1}</span><div><b>${t(x[0])}</b><small>${x[1]}</small><p>${t(x[2])}</p><div class="links"><a href="${map(x[3])}" target="_blank" rel="noopener">${t(UI.maps)}</a><a href="${pics(x[3])}" target="_blank" rel="noopener">${t(UI.photos)}</a></div></div></li>`).join('')}</ul>`;
 const placeBox=(pk,p)=>`<details class="pl"><summary><img src="img/${pk}.jpg" alt="" loading="lazy"><span><b>${t(p.n)}</b><small>${t('Fotos, info y mapa|照片、信息和地图')}</small></span><i aria-hidden="true"></i></summary><figure><img src="img/${pk}.jpg" alt="${t(p.n)}" loading="lazy" width="720" height="432"><figcaption>© ${CR[pk]||'Wikimedia Commons'}</figcaption></figure><p>${t(p.d)}</p>${facts(p)}${links(p)}</details>`;
 const facts=p=>p.f.length?`<ul class="facts">${p.f.map(f=>`<li><span>${t(f[0])}:</span> ${t(f[1])}</li>`).join('')}</ul>`:'';
 function dayTotals(i){let b=0,a=0;(D[i].s||[]).forEach((r,j)=>{b+=r[6]||0;const v=num(st.act['d'+i+'-'+j]);if(v!=null)a+=v});return [b,a]}
@@ -469,7 +481,7 @@ function dayHTML(){
  return `<div class="day" style="--c:${C[x.c]}"><section>
   <div class="dh"><span class="pill">${L?`12月${x.n}日 ${t(x.w)}`:`${t(x.w)} ${x.n} dic`}</span><h2>${t(x.title)}</h2></div>
   ${wxHTML(x.wx)}
-  <ol class="sched">${x.s.map((r,j)=>{const p=P[r[5]],id='d'+cur+'-'+j,av=st.act[id]??'',an=num(av);return `<li><span class="t">${r[0]}</span><div class="what"><b>${t(r[1])}</b>${r[2]?`<p>${t(r[2])}</p>`:''}${r[3]?`<span class="tag ${r[4]||''}">${t(r[3])}</span>`:''}${docBtn(r[7])}${p?placeBox(r[5],p):''}<div class="money"><span class="bud">${t(UI.bud)} ${rm(r[6]||0)} <span class="sgd">≈ ${sg((r[6]||0)/RATE)}</span></span><label>${t(UI.act)} RM <input id="${id}" data-a="${id}" inputmode="decimal" value="${av}" aria-label="${t(UI.act)} ${t(r[1])}"></label>${an!=null?`<span class="sgd">≈ ${sg(an/RATE)}</span>`:''}</div></div></li>`}).join('')}</ol>
+  <ol class="sched">${x.s.map((r,j)=>{const p=P[r[5]],id='d'+cur+'-'+j,av=st.act[id]??'',an=num(av);return `<li><span class="t">${r[0]}</span><div class="what"><b>${t(r[1])}</b>${r[2]?`<p>${t(r[2])}</p>`:''}${r[3]?`<span class="tag ${r[4]||''}">${t(r[3])}</span>`:''}${docBtn(r[7])}${r[8]?optBox(r[8]):''}${p?placeBox(r[5],p):''}<div class="money"><span class="bud">${t(UI.bud)} ${rm(r[6]||0)} <span class="sgd">≈ ${sg((r[6]||0)/RATE)}</span></span><label>${t(UI.act)} RM <input id="${id}" data-a="${id}" inputmode="decimal" value="${av}" aria-label="${t(UI.act)} ${t(r[1])}"></label>${an!=null?`<span class="sgd">≈ ${sg(an/RATE)}</span>`:''}</div></div></li>`}).join('')}</ol>
   <p class="k" style="margin-top:12px"><b>${t(UI.bud)}</b> ${rm(b)} (≈ ${sg(b/RATE)}) · <b>${t(UI.act)}</b> ${rm(a)} (≈ ${sg(a/RATE)})</p>
   <div class="nav"><button id="prev">${t(UI.prev)}</button><button id="next" ${cur===D.length-1?'disabled':''}>${t(UI.nextd)}</button></div>
  </section><aside>
