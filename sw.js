@@ -1,7 +1,7 @@
 // Guarda la app en el móvil para poder usarla sin conexión durante el viaje.
-const V='malasia-v34';
-const FILES=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','tile.svg','flag.svg','pdfjs/pdf.min.mjs','pdfjs/pdf.worker.min.mjs',"img/alor.jpg","img/aquaria.jpg","img/bird.jpg","img/bus707.jpg","img/buskl.jpg","img/butterfly.jpg","img/chefwan.jpg","img/cili.jpg","img/dutch.jpg","img/genting.jpg","img/lake.jpg","img/madam.jpg","img/mahkota.jpg","img/monorail.jpg","img/outlets.jpg","img/pavilion.jpg","img/petronas.jpg","img/plane.jpg","img/ricebal.jpg","img/river.jpg","img/serai.jpg","img/sky.jpg","img/skyave.jpg","img/stpaul.jpg"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)));self.skipWaiting()});
+const V='malasia-v35';
+const FILES=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','tile.svg','flag-plain.svg','pdfjs/pdf.min.mjs','pdfjs/pdf.worker.min.mjs',"img/alor.jpg","img/aquaria.jpg","img/bird.jpg","img/bus707.jpg","img/buskl.jpg","img/butterfly.jpg","img/chefwan.jpg","img/cili.jpg","img/dutch.jpg","img/genting.jpg","img/lake.jpg","img/madam.jpg","img/mahkota.jpg","img/monorail.jpg","img/outlets.jpg","img/pavilion.jpg","img/petronas.jpg","img/plane.jpg","img/ricebal.jpg","img/river.jpg","img/serai.jpg","img/sky.jpg","img/skyave.jpg","img/stpaul.jpg"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
