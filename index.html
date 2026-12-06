@@ -328,7 +328,7 @@ function dayTotals(i){let b=0,a=0;(D[i].s||[]).forEach((r,j)=>{b+=r[6]||0;const 
 const REPO='albertomirandaordono-maker/malasia',FILE='data/state.json',API='https://api.github.com/repos/'+REPO+'/contents/'+FILE;
 let tok='';try{tok=localStorage.getItem('mys-token')||''}catch(_){}
 {const m=location.hash.match(/clave=([^&]+)/);if(m){tok=decodeURIComponent(m[1]);try{localStorage.setItem('mys-token',tok)}catch(_){};history.replaceState(null,'',location.pathname+'#itinerario')}}
-let sha=null,dirty={},syncing=false,lastErr=false;
+let sha=null,dirty={},syncing=false,lastErr=false,lastOk=null;
 const b64d=x=>decodeURIComponent(escape(atob(x.replace(/\n/g,''))));
 const b64e=x=>btoa(unescape(encodeURIComponent(x)));
 const hdr=()=>Object.assign({'Accept':'application/vnd.github+json'},tok?{'Authorization':'Bearer '+tok}:{});
@@ -336,6 +336,7 @@ function apply(v){st={packed:Object.assign({},v.packed||{}),act:Object.assign({}
 async function pull(){
  const r=await fetch(API+'?t='+Date.now(),{headers:hdr(),cache:'no-store'});
  if(r.status===404){sha=null;return null}
+ if(r.status===401)throw new Error('clave');
  if(!r.ok)throw new Error(r.status);
  const j=await r.json();sha=j.sha;return JSON.parse(b64d(j.content));
 }
@@ -348,17 +349,17 @@ async function sync(){
    const sent=dirty;dirty={};
    const body={message:'Actualizar viaje',content:b64e(JSON.stringify(st,null,1))};if(sha)body.sha=sha;
    const r=await fetch(API,{method:'PUT',headers:Object.assign(hdr(),{'Content-Type':'application/json'}),body:JSON.stringify(body)});
-   if(r.ok){sha=(await r.json()).content.sha}else{for(const k in sent){if(k==='fly'){if(!('fly' in dirty))dirty.fly=sent.fly}else dirty[k]=Object.assign({},sent[k],dirty[k]||{})}if(r.status===409||r.status===422){syncing=false;return sync()}throw new Error(r.status)}
+   if(r.ok){sha=(await r.json()).content.sha}else{if(r.status===401||r.status===403){for(const k in sent){if(k==='fly'){if(!('fly' in dirty))dirty.fly=sent.fly}else dirty[k]=Object.assign({},sent[k],dirty[k]||{})}throw new Error('clave')}for(const k in sent){if(k==='fly'){if(!('fly' in dirty))dirty.fly=sent.fly}else dirty[k]=Object.assign({},sent[k],dirty[k]||{})}if(r.status===409||r.status===422){syncing=false;return sync()}throw new Error(r.status)}
   }
-  db=tok?true:null;lastErr=false;
- }catch(e){lastErr=true}
- syncing=false;
+  db=tok?true:null;lastErr=false;lastOk=new Date();
+ }catch(e){lastErr=String(e.message||e)}
+ syncing=false;renderFoot();
 }
 function rerender(){const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.type!=='checkbox'){pending=true;return}render()}
 function save(patch){
  for(const k in patch){if(typeof patch[k]==='object'&&patch[k]){st[k]=Object.assign({},st[k],patch[k]);dirty[k]=Object.assign({},dirty[k]||{},patch[k])}else{st[k]=patch[k];dirty[k]=patch[k]}}
  try{localStorage.setItem('mys-state',JSON.stringify(st))}catch(_){}
- if(tok)setTimeout(sync,400);
+ if(tok){renderFoot();setTimeout(sync,400)}
 }
 db=tok?true:null;
 sync().then(()=>render());
@@ -366,11 +367,22 @@ setInterval(()=>{if(document.visibilityState==='visible')sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
 window.setClave=()=>{const v=prompt(L?'粘贴同步密钥（留空则删除）：':'Pega la clave para compartir (déjalo vacío para quitarla):',tok);if(v===null)return;tok=v.trim();try{tok?localStorage.setItem('mys-token',tok):localStorage.removeItem('mys-token')}catch(_){}db=tok?true:null;sync().then(render)};
 
+function renderFoot(){
+ const f=document.getElementById('foot');if(!f)return;
+ let msg='';
+ if(tok){
+  if(lastErr==='clave')msg='⚠️ '+t('La clave no funciona: revisa que tenga permiso «Contents: Read and write» sobre Malasia.|密钥无效：请检查是否对 Malasia 有「Contents: Read and write」权限。');
+  else if(lastErr)msg='⚠️ '+t('Sin conexión con GitHub; se guardará al volver la conexión.|无法连接 GitHub，恢复网络后会自动保存。');
+  else if(Object.keys(dirty).length)msg='⏳ '+t('Guardando…|保存中…');
+  else if(lastOk)msg='✅ '+t('Sincronizado|已同步')+' '+lastOk.toTimeString().slice(0,5);
+ }
+ f.innerHTML=t(UI.foot)+`<p style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button onclick="setClave()" style="font:600 14px inherit;font-family:inherit;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">${tok?'🔄 '+t(UI.synced):'🔑 '+t(UI.setkey)}</button><span>${msg}</span></p>`;
+}
 function head(){
  document.documentElement.lang=L?'zh':'es';
  document.getElementById('h1').textContent=t(UI.h1);
  document.getElementById('sub').textContent=t(UI.sub);
- document.getElementById('foot').innerHTML=t(UI.foot)+`<p style="margin-top:10px"><button onclick="setClave()" style="font:600 14px inherit;font-family:inherit;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">${tok?'🔄 '+t(UI.synced):'🔑 '+t(UI.setkey)}</button></p>`;
+ renderFoot();
  document.getElementById('count').innerHTML=diff>0?diff+' '+t(diff===1?UI.day1:UI.days)+`<small>${t(UI.left)}</small>`:(ti>0?(L?`第${ti}天，共7天`:`Día ${ti} de 7`)+`<small>${t(UI.onroute)}</small>`:t(UI.done)+`<small>${t(UI.next)}</small>`);
  const v=view();
  document.getElementById('tabs').innerHTML=['itinerario','sitios','presupuesto'].map((k,i)=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${t(UI.tabs[i])}</a>`).join('');
