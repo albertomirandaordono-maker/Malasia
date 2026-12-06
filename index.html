@@ -474,7 +474,6 @@ const FX={
 };
 let fxRun=0;
 function weatherFX(k){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const F=FX[k];if(!F)return;
  const box=document.getElementById('wxfx'),cv=box.querySelector('canvas'),cx=cv.getContext('2d');
  const dark=matchMedia('(prefers-color-scheme: dark)').matches;
