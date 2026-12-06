@@ -113,6 +113,19 @@ aside{display:flex;flex-direction:column;gap:16px}
 .place p{margin:6px 0 0;font-size:15px}
 .budg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px)}
 .big{font-weight:800;font-size:clamp(44px,6.5vw,72px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.em{max-width:760px;margin:0 auto}
+.em h3{font-size:19px;margin:26px 0 10px}
+.emn{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.emn a{display:block;background:#d32f2f;color:#fff;border-radius:14px;padding:12px 14px;text-decoration:none}
+.emn a b{display:block;font-size:26px}.emn a span{font-size:13px;opacity:.9}
+.emc{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.emc b.t{display:block;font-size:16px}.emc small{display:block;color:var(--mute);margin:2px 0 8px}
+.emc p{margin:6px 0 0;font-size:14px}
+.emc .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.emc .links a{font-size:14px;font-weight:600;padding:7px 12px;border-radius:10px;background:#fff;border:1px solid var(--line,#ddd);text-decoration:none;color:inherit}
+.emc .links a.tel{background:#d32f2f;color:#fff;border-color:#d32f2f}
+.emw summary{font-weight:700;font-size:16px;cursor:pointer}
+.emw ul{margin:8px 0 0;padding-left:1.2em;font-size:14px}.emw li{margin:5px 0}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:18px}
 .figs div{background:var(--card);border-radius:14px;padding:12px 14px}
 .figs b{display:block;font-size:22px;white-space:nowrap}
@@ -270,7 +283,7 @@ const C={grey:'var(--grey)',red:'var(--red)',amber:'var(--amber)',blue:'var(--bl
 const UI={
  h1:'Malasia en familia|马来西亚家庭游|Malaysia family trip',
  sub:'15–22 dic · Singapur → Malaca → Kuala Lumpur → Genting → Singapur · con Leo y Mateo|12月15–22日 · 新加坡 → 马六甲 → 吉隆坡 → 云顶 → 新加坡 · 和 Leo、Mateo 一起|15–22 Dec · Singapore → Malacca → Kuala Lumpur → Genting → Singapore · with Leo and Mateo',
- tabs:['Itinerario|行程|Itinerary','Sitios|景点|Places','Presupuesto|预算|Budget'],
+ tabs:['Itinerario|行程|Itinerary','Sitios|景点|Places','Presupuesto|预算|Budget','Emergencias|紧急|Emergency'],
  days:'días|天|days',day1:'día|天|day',left:'para salir|后出发|to go',onroute:'¡en ruta!|旅途中！|on the road!',done:'Viaje hecho|旅行结束|Trip done',next:'¡hasta la próxima!|下次见！|until next time!',
  today:'Hoy|今天|Today',prev:'← Día anterior|← 前一天|← Previous day',nextd:'Día siguiente →|后一天 →|Next day →',photos:'Ver fotos|看照片|See photos',maps:'Mapa|地图|Map',buy:'Comprar entradas|买票|Buy tickets',before:'Recordatorios|提醒|Reminders',dec:'dic|12月|Dec',
  wx:'Clima típico de diciembre. Lo actualizaré con la previsión real hacia el 9–10 dic.|12月典型气候，12月9–10日左右会更新为实际预报。|Typical December weather. I’ll update it with the real forecast around 9–10 Dec.',wear:'Qué poneros|穿什么|What to wear',
@@ -517,8 +530,8 @@ function head(){
  document.documentElement.lang=['es','zh','en'][L];
  renderFoot();
  const v=view();
- const IC={'itinerario': '<svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="M5 8v8M10 6h10M10 12h10M10 18h10"/></svg>', 'sitios': '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>', 'presupuesto': '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 15h2"/></svg>'};
- document.getElementById('tabs').innerHTML=`<div class="glass">${[['itinerario',0],['presupuesto',2]].map(([k,i])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${IC[k]}<span class="lb">${t(UI.tabs[i])}</span></a>`).join('')}</div><div class="glass"><button class="lang" aria-label="Idioma / 语言 / Language"><b>${['中','EN','ES'][L]}</b><span class="lb">${['中文','English','Español'][L]}</span></button></div>`;
+ const IC={'itinerario': '<svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="M5 8v8M10 6h10M10 12h10M10 18h10"/></svg>', 'sitios': '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>', 'emergencias': '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8.5v7M8.5 12h7"/></svg>', 'presupuesto': '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 15h2"/></svg>'};
+ document.getElementById('tabs').innerHTML=`<div class="glass">${[['itinerario',0],['presupuesto',2],['emergencias',3]].map(([k,i])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${IC[k]}<span class="lb">${t(UI.tabs[i])}</span></a>`).join('')}</div><div class="glass"><button class="lang" aria-label="Idioma / 语言 / Language"><b>${['中','EN','ES'][L]}</b><span class="lb">${['中文','English','Español'][L]}</span></button></div>`;
  document.getElementById('routeWrap').hidden=v!=='itinerario'&&v!=='sitios';
  const PL=v==='sitios';
  // en Sitios: primero «Todos», luego los días con sitios (el 15 es solo maletas)
@@ -591,8 +604,47 @@ function budHTML(){
  </table></div>
  <p class="k">${t(UI.budnote)}</p><p class="status">${db?t(UI.saved):t(UI.local)}</p></section></div>`;
 }
-function view(){const h=(location.hash||'#itinerario').slice(1);return ['itinerario','presupuesto'].includes(h)?h:'itinerario'}
-function render(){pending=false;head();const v=view();document.getElementById('view').innerHTML=v==='itinerario'?dayHTML():v==='sitios'?placesHTML():budHTML()}
+
+const EMN=[['999','Malasia: policía y ambulancia|马来西亚：报警和急救|Malaysia: police and ambulance'],['112','Malasia, desde el móvil|马来西亚：手机拨打|Malaysia, from a mobile'],['995','Singapur: ambulancia|新加坡：急救|Singapore: ambulance'],['999 ','Singapur: policía|新加坡：报警|Singapore: police']];
+const EMB=[
+ {n:'Embajada de España en Kuala Lumpur|西班牙驻吉隆坡大使馆|Embassy of Spain in Kuala Lumpur',a:'Office Suite E-12-02, Level 12, East Wing, The Icon, No. 1 Jalan 1/68F, off Jalan Tun Razak, 50400 Kuala Lumpur',q:'Embassy of Spain Kuala Lumpur The Icon',tel:[['+60 3 2162 0261','Centralita|总机|Switchboard'],['+60 12 389 3744','Emergencia consular 24 h|24小时领事紧急电话|24 h consular emergency']],mail:['emb.kualalumpur@maec.es','emb.kualalumpur.sc@maec.es'],p:'También cubre Malaca: allí no hay consulado español. El teléfono de emergencia es solo para casos graves (accidente, detención, desaparición, hospitalización).|也负责马六甲：马六甲没有西班牙领事馆。紧急电话只用于严重情况（事故、被拘留、失踪、住院）。|Also covers Malacca: there is no Spanish consulate there. The emergency line is only for serious cases (accident, arrest, missing person, hospital stay).'},
+ {n:'Embajada de China en Kuala Lumpur|中国驻马来西亚大使馆|Embassy of China in Kuala Lumpur',a:'229 Jalan Ampang, 50450 Kuala Lumpur',q:'Embassy of the People’s Republic of China 229 Jalan Ampang Kuala Lumpur',tel:[['+60 3 2164 5301','Protección consular|领事保护与协助|Consular protection'],['+86 10 12308','Línea 24 h del Ministerio (Pekín)|外交部全球领事保护热线（24小时）|Ministry 24 h hotline (Beijing)']],mail:[],p:'También cubre Malaca: en Malaca no hay consulado chino (los consulados están en Penang, Kuching y Kota Kinabalu). No hay un email oficial fiable: llamad por teléfono.|也负责马六甲：马六甲没有中国领事馆（领事馆在槟城、古晋和亚庇）。没有可靠的官方邮箱，请直接打电话。|Also covers Malacca: there is no Chinese consulate there (consulates are in Penang, Kuching and Kota Kinabalu). There is no reliable official email: call instead.'}];
+const EMH=[
+ ['Malaca|马六甲|Malacca',[
+  {n:'Mahkota Medical Centre',a:'No. 3, Mahkota Melaka, Jalan Merdeka, 75000 Melaka',tel:'+60 6 285 2999',p:'Privado. Urgencias 24 h y centro infantil (Mahkota Child Centre). Al lado de Mahkota Parade, a unos 5 min en coche del Swiss-Garden.|私立医院。24小时急诊，有儿童中心（Mahkota Child Centre）。在 Mahkota Parade 旁边，离 Swiss-Garden 约5分钟车程。|Private. 24 h emergency and a children’s centre (Mahkota Child Centre). Next to Mahkota Parade, about 5 min by car from the Swiss-Garden.',q:'Mahkota Medical Centre Melaka'},
+  {n:'Hospital Melaka',a:'Jalan Mufti Haji Khalil, Melaka',tel:'',p:'Hospital público grande con pediatría. Más barato pero con más espera.|大型公立医院，有儿科。便宜但要等更久。|Large public hospital with paediatrics. Cheaper but longer waits.',q:'Hospital Melaka Jalan Mufti Haji Khalil'}]],
+ ['Kuala Lumpur (cerca del hotel)|吉隆坡（酒店附近）|Kuala Lumpur (near the hotel)',[
+  {n:'Prince Court Medical Centre',a:'39 Jalan Kia Peng, 50450 Kuala Lumpur',tel:'+60 3 2160 0000',tel2:'+60 3 2160 0999',p:'Privado, el más cercano al Star at KLCC (5–10 min en Grab). Urgencias 24 h, pediatría y UCI neonatal. Su ambulancia es gratis en un radio de 10 km.|私立医院，离 Star at KLCC 最近（Grab 5–10分钟）。24小时急诊，有儿科和新生儿重症监护。10公里内救护车免费。|Private, the closest to Star at KLCC (5–10 min by Grab). 24 h emergency, paediatrics and neonatal ICU. Its ambulance is free within 10 km.',q:'Prince Court Medical Centre Kuala Lumpur'},
+  {n:'Gleneagles Hospital Kuala Lumpur',a:'286-288 Jalan Ampang, 50450 Kuala Lumpur',tel:'+60 3 4141 3000',p:'Privado, urgencias 24 h. Unos 10 min en Grab.|私立医院，24小时急诊。Grab 约10分钟。|Private, 24 h emergency. About 10 min by Grab.',q:'Gleneagles Hospital Kuala Lumpur'},
+  {n:'Hospital Tunku Azizah (Hospital de Mujeres y Niños)|Tunku Azizah 医院（妇女儿童医院）|Hospital Tunku Azizah (Women and Children’s Hospital)',a:'Recinto del Hospital Kuala Lumpur, Jalan Pahang, 50586 Kuala Lumpur|吉隆坡中央医院院内，Jalan Pahang, 50586 Kuala Lumpur|Inside Hospital Kuala Lumpur, Jalan Pahang, 50586 Kuala Lumpur',tel:'+60 3 2615 5555',p:'El hospital infantil público de referencia de Malasia. Unos 15 min en Grab. Para casos graves; para lo leve, mejor un privado.|马来西亚公立儿童医院。Grab 约15分钟。适合严重情况；小病去私立医院更快。|Malaysia’s main public children’s hospital. About 15 min by Grab. For serious cases; for minor ones a private hospital is quicker.',q:'Hospital Tunku Azizah Kuala Lumpur'}]],
+ ['Singapur (15 y 22 dic)|新加坡（12月15日和22日）|Singapore (15 and 22 Dec)',[
+  {n:'KK Women’s and Children’s Hospital',a:'100 Bukit Timah Road, Singapore 229899',tel:'+65 6225 5554',p:'Urgencias infantiles 24 h (Children’s Emergency). Unos 15–20 min desde casa.|24小时儿童急诊。从家里约15–20分钟。|24 h Children’s Emergency. About 15–20 min from home.',q:'KK Womens and Childrens Hospital'}]]];
+const EMW=[
+ ['🤒 Si Alberto o Chloe se ponen malos|🤒 如果 Alberto 或 Chloe 生病|🤒 If Alberto or Chloe get ill',[
+  'Algo leve (estómago, fiebre, resfriado): farmacias Guardian o Watsons en cualquier centro comercial (Suria KLCC, Mahkota Parade). Pedid suero oral, paracetamol o loperamida.|小毛病（肠胃、发烧、感冒）：任何商场都有 Guardian 或 Watsons 药房（Suria KLCC、Mahkota Parade）。可以买口服补液盐、扑热息痛或止泻药。|Something minor (stomach, fever, cold): Guardian or Watsons pharmacies in any mall (Suria KLCC, Mahkota Parade). Ask for oral rehydration salts, paracetamol or loperamide.',
+  'Si no mejora en 24 h o es más serio: a urgencias de un hospital privado de la lista (Prince Court en KL, Mahkota en Malaca). Llevad pasaporte y tarjeta: piden pago o depósito al momento.|24小时没好转或比较严重：去列表里的私立医院急诊（吉隆坡 Prince Court，马六甲 Mahkota）。带护照和信用卡：会当场要求付款或押金。|If it doesn’t improve in 24 h or is more serious: go to the emergency room of a private hospital on the list (Prince Court in KL, Mahkota in Malacca). Bring passport and card: they ask for payment or a deposit up front.',
+  'Llamad antes a la asistencia del seguro de viaje si podéis, y guardad facturas e informes para el reembolso.|如果可以，先打旅行保险的救援电话，保留发票和病历以便报销。|Call the travel insurance assistance line first if you can, and keep invoices and reports for the claim.',
+  'Fiebre alta con dolor de cabeza, de ojos o de articulaciones y manchas en la piel: puede ser dengue. Id al médico y no toméis ibuprofeno ni aspirina, solo paracetamol.|高烧伴有头痛、眼痛或关节痛，皮肤出疹：可能是登革热。去看医生，不要吃布洛芬或阿司匹林，只吃扑热息痛。|High fever with headache, eye or joint pain and a rash: it could be dengue. See a doctor and take only paracetamol, not ibuprofen or aspirin.',
+  'El otro adulto se queda con los niños: cambiad el día por un plan tranquilo (hotel, piscina, parque KLCC). Todo lo del itinerario se puede saltar.|另一位大人带孩子：当天改成轻松的安排（酒店、泳池、KLCC 公园）。行程里的活动都可以取消。|The other adult stays with the kids: swap the day for something easy (hotel, pool, KLCC Park). Anything in the itinerary can be skipped.',
+  'Si es grave (dolor de pecho, desmayo, dificultad para respirar): llamad al 999 o id directos a urgencias.|严重情况（胸痛、昏倒、呼吸困难）：打999或直接去急诊。|If it’s serious (chest pain, fainting, trouble breathing): call 999 or go straight to the emergency room.']],
+ ['🧸 Si Leo o Mateo se ponen malos|🧸 如果 Leo 或 Mateo 生病|🧸 If Leo or Mateo get ill',[
+  'Fiebre: paracetamol infantil del botiquín según su peso, mucha agua o leche, ropa ligera y descanso en el hotel.|发烧：按体重给儿童扑热息痛（药箱里有），多喝水或奶，穿薄衣服，在酒店休息。|Fever: children’s paracetamol from the kit according to weight, plenty of water or milk, light clothes and rest at the hotel.',
+  'Mateo: si es menor de 3 meses, cualquier fiebre de 38 °C o más es urgencias directamente. Si es mayor, id al médico si la fiebre dura más de 24 h o si come mucho menos.|Mateo：如果不满3个月，体温38°C以上直接去急诊。如果超过3个月，发烧超过24小时或吃得明显变少就去看医生。|Mateo: if he’s under 3 months, any fever of 38 °C or more means going straight to the emergency room. If older, see a doctor if the fever lasts over 24 h or he feeds much less.',
+  'Vómitos o diarrea: suero oral infantil de la farmacia en sorbos pequeños y frecuentes. Ojo con la deshidratación: si no moja el pañal en 6–8 h, llora sin lágrimas o está muy decaído, a urgencias.|呕吐或腹泻：药房买儿童口服补液盐，少量多次喝。注意脱水：6–8小时没尿湿尿布、哭没眼泪或精神很差，就去急诊。|Vomiting or diarrhoea: children’s oral rehydration salts from the pharmacy, in small frequent sips. Watch for dehydration: if the nappy stays dry for 6–8 h, he cries without tears or is very floppy, go to the emergency room.',
+  'Urgencias infantiles ya si: le cuesta respirar, tiene una convulsión, está muy adormilado y no reacciona, o le salen manchas que no desaparecen al presionar.|立刻去儿童急诊：呼吸困难、抽搐、很嗜睡叫不醒，或出现按压不褪色的皮疹。|Go to children’s emergency straight away if: he struggles to breathe, has a seizure, is very drowsy and unresponsive, or has spots that don’t fade when pressed.',
+  'En KL, para niños: Prince Court (lo más cerca) o Hospital Tunku Azizah. En Malaca: Mahkota Medical Centre. Llevad pasaportes y el informe de vacunas si lo tenéis en el móvil.|吉隆坡儿童看病：Prince Court（最近）或 Tunku Azizah 医院。马六甲：Mahkota Medical Centre。带护照，手机里有疫苗记录也带上。|In KL, for kids: Prince Court (closest) or Hospital Tunku Azizah. In Malacca: Mahkota Medical Centre. Bring passports and the vaccination record if it’s on your phone.',
+  'Uno se queda con el niño enfermo en el hotel y el otro sigue con el plan suave con el otro niño, o descansáis todos. Mejor un día perdido que un niño agotado.|一个人在酒店陪生病的孩子，另一个人带另一个孩子做轻松的活动，或者大家都休息。宁可少玩一天，也别让孩子累坏。|One stays at the hotel with the sick child and the other does something easy with the other child, or everyone rests. Better to lose a day than wear a child out.']]];
+const tl=n=>'tel:'+n.replace(/[^+\d]/g,'');
+function emHTML(){
+ const card=(n,a,q,tels,mails,p)=>`<div class="emc"><b class="t">${t(n)}</b><small>${t(a)}</small>${p?`<p>${t(p)}</p>`:''}<div class="links">${tels.map(([x,l])=>`<a class="tel" href="${tl(x)}">📞 ${l?t(l)+': ':''}<span style="white-space:nowrap">${x}</span></a>`).join('')}${mails.map(m=>`<a href="mailto:${m}">✉️ ${m}</a>`).join('')}<a href="${map(q)}" target="_blank" rel="noopener">${t(UI.maps)}</a></div></div>`;
+ return `<div class="em"><h2>${t('Emergencias|紧急情况|Emergencies')}</h2><p class="sub">${t('Toca un número para llamar.|点号码直接拨打。|Tap a number to call.')}</p>
+ <div class="emn" style="margin-top:14px">${EMN.map(([n,l])=>`<a href="${tl(n)}"><b>${n.trim()}</b><span>${t(l)}</span></a>`).join('')}</div>
+ <h3>${t('Embajadas|大使馆|Embassies')}</h3>${EMB.map(e=>card(e.n,e.a,e.q,e.tel,e.mail,e.p)).join('')}
+ ${EMH.map(([c,hs])=>`<h3>${t('Hospitales · |医院 · |Hospitals · ')}${t(c)}</h3>${hs.map(h=>card(h.n,h.a,h.q,[h.tel&&[h.tel,'Urgencias 24 h|24小时急诊|24 h emergency'],h.tel2&&[h.tel2,'Ambulancia|救护车|Ambulance']].filter(Boolean),[],h.p)).join('')}`).join('')}
+ <h3>${t('Qué pasa si…|如果…怎么办|What if…')}</h3>${EMW.map(([h,l])=>`<details class="emc emw"><summary>${t(h)}</summary><ul>${l.map(x=>`<li>${t(x)}</li>`).join('')}</ul></details>`).join('')}
+ <p class="sub" style="font-size:13px;margin-top:16px">${t('Datos de las webs oficiales (dic 2026); comprobad los teléfonos antes del viaje. Esto no sustituye el consejo de un médico.|资料来自官方网站（2026年12月），出发前请再核对电话。以上内容不能代替医生的建议。|Details from official websites (Dec 2026); check the numbers before the trip. This does not replace a doctor’s advice.')}</p></div>`}
+function view(){const h=(location.hash||'#itinerario').slice(1);return ['itinerario','presupuesto','emergencias'].includes(h)?h:'itinerario'}
+function render(){pending=false;head();const v=view();document.getElementById('view').innerHTML=v==='itinerario'?dayHTML():v==='sitios'?placesHTML():v==='emergencias'?emHTML():budHTML()}
 
 // ---- Animación sutil del tiempo al cambiar de día (sobre fondo transparente) ----
 const FX={
