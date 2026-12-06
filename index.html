@@ -52,11 +52,12 @@ h3{margin:0 0 8px;font-size:16px}
 .day{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 .dh{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
 .pill{background:var(--c);color:#fff;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px;white-space:nowrap}
-.wx{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;align-items:center;background:color-mix(in srgb,var(--c) 10%,var(--bg));border-radius:16px;padding:14px 18px;margin-bottom:16px}
-.wx .temp{font-weight:800;font-size:30px;line-height:1;white-space:nowrap}
-.wx .temp small{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:4px}
-.wx p{margin:0;font-size:15px}
-.wx .k{grid-column:1/-1}
+.wx{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:color-mix(in srgb,var(--c) 10%,var(--bg));border-radius:16px;padding:10px 14px;margin-bottom:16px}
+.wx .wi{font-size:26px;line-height:1}
+.wx .temp{font-weight:800;font-size:22px;line-height:1;white-space:nowrap}
+.wx .loc{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:600;color:var(--mute);flex:1 0 auto;white-space:nowrap}
+.wx .loc svg{flex:none;color:var(--c)}
+.wx .wear{flex-basis:100%;font-size:20px;letter-spacing:2px;white-space:nowrap}
 .sched{list-style:none;margin:0;padding:0}
 .sched>li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
 .t{font-weight:800;font-size:18px;white-space:nowrap;color:var(--c);min-width:3.4em;font-variant-numeric:tabular-nums}
@@ -288,10 +289,10 @@ const CR={bus707:'ZKang123 · CC BY-SA 4.0',mahkota:'Chongkian · CC BY-SA 4.0',
 const swiss={h:'Swiss-Garden Hotel Melaka',doc:'swiss',a:'T2-4, The Shore @ Melaka River',lines:[['Check-in|入住','desde 15:00|15:00起'],['Check-out|退房','antes de 12:00|12:00前'],['Confirmación|确认号','6833867340'],['Teléfono|电话','+60 6-288 3131']]};
 const star={h:'Star at KLCC',doc:'star',a:'1 Jalan Yap Kwan Seng, Kuala Lumpur',lines:[['Check-in|入住','jue 17, desde 15:00|17日周四 15:00起'],['Check-out|退房','mar 22, antes de 12:00|22日周二 12:00前'],['Noches|晚数','5']]};
 const WX={
-sg:{c:'Singapur|新加坡',lo:25,hi:31,d:'Calor húmedo y algún chubasco.|湿热，偶有阵雨。',w:'Ropa cómoda para el bus y una capa para el aire acondicionado.|穿舒适衣服坐巴士，带一件外套应对空调。'},
-mel:{c:'Malaca|马六甲',lo:24,hi:31,d:'Calor húmedo, chubascos posibles por la tarde.|湿热，下午可能有阵雨。',w:'Ropa ligera, gorra, protector solar y paraguas plegable.|轻薄衣物、帽子、防晒霜和折叠伞。'},
-kl:{c:'Kuala Lumpur|吉隆坡',lo:24,hi:32,d:'Calor húmedo, tormentas habituales a media tarde.|湿热，午后常有雷阵雨。',w:'Ropa ligera, paraguas plegable y una capa para el aire acondicionado.|轻薄衣物、折叠伞，带一件外套应对空调。'},
-gen:{c:'Genting (arriba)|云顶（山顶）',lo:16,hi:23,d:'Fresco, niebla y lluvia frecuentes. Abajo en KL, calor.|凉爽，常有雾和雨。山下吉隆坡依然炎热。',w:'Pantalón largo, sudadera o chaqueta, calcetines y chubasquero para todos.|长裤、卫衣或外套、袜子，每人一件雨衣。'}
+sg:{i:'🌦️',e:'👕🩳🧥',c:'Singapur|新加坡',lo:25,hi:31,d:'Calor húmedo y algún chubasco.|湿热，偶有阵雨。',w:'Ropa cómoda para el bus y una capa para el aire acondicionado.|穿舒适衣服坐巴士，带一件外套应对空调。'},
+mel:{i:'🌦️',e:'👕🩳🧢🧴☂️',c:'Malaca|马六甲',lo:24,hi:31,d:'Calor húmedo, chubascos posibles por la tarde.|湿热，下午可能有阵雨。',w:'Ropa ligera, gorra, protector solar y paraguas plegable.|轻薄衣物、帽子、防晒霜和折叠伞。'},
+kl:{i:'⛈️',e:'👕🩳☂️🧥',c:'Kuala Lumpur|吉隆坡',lo:24,hi:32,d:'Calor húmedo, tormentas habituales a media tarde.|湿热，午后常有雷阵雨。',w:'Ropa ligera, paraguas plegable y una capa para el aire acondicionado.|轻薄衣物、折叠伞，带一件外套应对空调。'},
+gen:{i:'🌧️',e:'👖🧥🧦🌂',c:'Genting (arriba)|云顶（山顶）',lo:16,hi:23,d:'Fresco, niebla y lluvia frecuentes. Abajo en KL, calor.|凉爽，常有雾和雨。山下吉隆坡依然炎热。',w:'Pantalón largo, sudadera o chaqueta, calcetines y chubasquero para todos.|长裤、卫衣或外套、袜子，每人一件雨衣。'}
 };
 const PACK=[
 ['Documentos y dinero|证件和钱',[['Pasaportes de los cuatro|四人护照'],['ID cards de Singapur (PR)|新加坡身份证（PR）'],['Billetes del bus 707 y del bus Malaca → KL|707 巴士票和马六甲 → 吉隆坡巴士票'],['Confirmaciones de hoteles y vuelo AK721|酒店和 AK721 航班确认单'],['Tarjetas y algo de efectivo en ringgit|银行卡和少量令吉现金','Butterfly Park y trishaw solo aceptan efectivo|蝴蝶公园和三轮车只收现金'],['Seguro de viaje|旅行保险']]],
@@ -478,11 +479,11 @@ function head(){
   ?`<button class="stop" role="tab" style="--c:#0f4c5c" aria-selected="${sel(o)}" data-i="-1"><div class="dot"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg></div><b>${t('Todos|全部')}</b></button>`
   :`<button class="stop" role="tab" style="--c:${C[o.x.c]}" aria-selected="${sel(o)}" data-i="${o.i}"><div class="dot">${o.x.n}</div><b>${t(o.x.w)}</b><span>${t(o.x.city)}</span>${o.i===ti?`<em class="today">${t(UI.today)}</em>`:''}</button>`).join('');
 }
-function wxHTML(k){const w=WX[k];return `<div class="wx"><div class="temp">${w.lo}–${w.hi} °C<small>${t(w.c)}</small></div><div><p>${t(w.d)}</p><p><b>${t(UI.wear)}:</b> ${t(w.w)}</p></div><p class="k">${t(UI.wx)}</p></div>`}
+function wxHTML(k,city){const w=WX[k];return `<div class="wx" aria-label="${t(w.d)} ${t(w.w)}"><span class="wi">${w.i}</span><span class="temp">${w.lo}–${w.hi}°</span><span class="loc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${t(city||w.c)}</span><span class="wear" title="${t(w.w)}">${w.e}</span></div>`}
 function packHTML(x){
  const all=PACK.flatMap((g,gi)=>g[1].map((_,j)=>'p'+gi+'-'+j)),n=all.filter(id=>st.packed[id]).length;
  return `<div style="--c:${C[x.c]}"><div class="dh"><span class="pill">${L?`12月${x.n}日 ${t(x.w)}`:`${t(x.w)} ${x.n} dic`}</span><h2>${t(x.title)}</h2></div>
- ${wxHTML(x.wx)}
+ ${wxHTML(x.wx,x.city)}
  <p class="sub">${t(UI.packt)}</p>
  <div class="prog"><b style="width:${(n/all.length*100).toFixed(1)}%"></b></div>
  <p class="k">${n} / ${all.length} ${t(UI.packed)} · ${db?t(UI.saved):t(UI.local)}</p>
@@ -494,7 +495,7 @@ function dayHTML(){
  const [b,a]=dayTotals(cur);
  return `<div class="day" style="--c:${C[x.c]}"><section>
   <div class="dh"><span class="pill">${L?`12月${x.n}日 ${t(x.w)}`:`${t(x.w)} ${x.n} dic`}</span><h2>${t(x.title)}</h2></div>
-  ${wxHTML(x.wx)}
+  ${wxHTML(x.wx,x.city)}
   <ol class="sched">${x.s.map((r,j)=>{const p=P[r[5]],id='d'+cur+'-'+j,av=st.act[id]??'',an=num(av);return `<li><span class="t">${r[0]}</span><div class="what"><b>${t(r[1])}</b>${r[2]?`<p>${t(r[2])}</p>`:''}${r[3]?`<span class="tag ${r[4]||''}">${t(r[3])}</span>`:''}${docBtn(r[7])}${r[8]?optBox(r[8]):''}${p?placeBox(r[5],p):''}<div class="money"><span class="bud">${t(UI.bud)} ${rm(r[6]||0)} <span class="sgd">≈ ${sg((r[6]||0)/RATE)}</span></span><label>${t(UI.act)} RM <input id="${id}" data-a="${id}" inputmode="decimal" value="${av}" aria-label="${t(UI.act)} ${t(r[1])}"></label>${an!=null?`<span class="sgd">≈ ${sg(an/RATE)}</span>`:''}</div></div></li>`}).join('')}</ol>
   <p class="k" style="margin-top:12px"><b>${t(UI.bud)}</b> ${rm(b)} (≈ ${sg(b/RATE)}) · <b>${t(UI.act)}</b> ${rm(a)} (≈ ${sg(a/RATE)})</p>
   <div class="nav"><button id="prev">${t(UI.prev)}</button><button id="next" ${cur===D.length-1?'disabled':''}>${t(UI.nextd)}</button></div>
