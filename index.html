@@ -170,6 +170,17 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 #wxfx .cap b{display:block;font:800 64px/1 Figtree,system-ui,sans-serif;letter-spacing:-.03em}
 #wxfx .cap span{display:block;margin-top:10px;font:600 15px/1.3 Figtree,"Noto Sans SC",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
 #wxfx .cap i{display:block;margin-top:8px;font:400 16px/1.4 Figtree,"Noto Sans SC",system-ui,sans-serif;font-style:normal;opacity:.9}
+.docbtn.add{background:none;color:#0f4c5c;border:1.5px dashed #0f4c5c}
+.docbtn b{font-size:18px;line-height:1}
+.docbtn{display:inline-flex;align-items:center;gap:8px;margin:8px 8px 0 0;padding:9px 14px;min-height:40px;border-radius:12px;border:0;background:#0f4c5c;color:#fff;font:600 14px Figtree,"Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+#docv{position:fixed;inset:0;z-index:95;background:#1a1d22;display:flex;flex-direction:column}
+#docv[hidden]{display:none!important}
+#docv header{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;color:#fff;background:#0f4c5c}
+#docv header b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 16px Figtree,"Noto Sans SC",system-ui,sans-serif}
+#docv header button{all:unset;cursor:pointer;font:700 15px Figtree,system-ui,sans-serif;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.18)}
+#docv .pages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))}
+#docv .pages canvas,#docv .pages img{display:block;width:100%;max-width:900px;margin:0 auto 10px;background:#fff}
+#docv .msg{color:#fff;text-align:center;padding:40px 20px;font:16px Figtree,system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){#splash{transition:none}.dot,.prog b{transition:none}}
 </style>
 
@@ -182,6 +193,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 
 <footer class="band foot"><div class="wrap" id="foot"></div></footer>
 <nav class="tabbar" id="tabs"></nav>
+<div id="docv" hidden role="dialog" aria-modal="true"><header><b id="docvt"></b><button id="docvs"></button><button id="docvc"></button><button id="docvx">✕</button></header><div class="pages" id="docvp"></div></div>
 <div id="wxfx" aria-hidden="true"><canvas></canvas></div>
 
 <script>
@@ -216,7 +228,7 @@ chefwan:{n:'Cafe Chef Wan @ The Shore|Cafe Chef Wan（The Shore）',w:'Mié 16 �
 dutch:{n:'Plaza Holandesa|荷兰红屋广场',w:'Jue 17 · mañana|周四17日 · 上午',d:'Stadthuys, Christ Church, la torre del reloj y la fuente. Llano, ideal con carrito; los trishaws iluminados salen de aquí.|红屋、基督教堂、钟楼和喷泉。地面平坦，适合婴儿车；彩灯三轮车从这里出发。',f:[['Precio|价格','Gratis|免费']],q:'Dutch Square Melaka Stadthuys'},
 stpaul:{n:'Colina de St. Paul y A Famosa|圣保罗山与法摩沙城堡',w:'Jue 17 · mañana|周四17日 · 上午',d:'Ruinas de la iglesia en lo alto y la puerta portuguesa abajo. La subida tiene escaleras: portabebés o solo la puerta.|山顶是教堂遗址，山脚是葡萄牙城门。上山有台阶：用背带，或只看城门。',f:[['Precio|价格','Gratis|免费']],q:'A Famosa Melaka'},
 ricebal:{n:'Famosa Chicken Rice Ball|Famosa 鸡饭粒',w:'Jue 17 · comida|周四17日 · 午餐',d:'El plato típico de Malaca: pollo con bolitas de arroz. Rápido y del gusto de los niños.|马六甲特色：鸡肉配饭团，上菜快，孩子也爱吃。',f:[['Dónde|地点','Jalan Hang Kasturi, junto a Jonker Street|鸡场街旁 Jalan Hang Kasturi']],q:'Famosa Chicken Rice Ball Melaka'},
-buskl:{n:'Bus Malaca → KL TBS|巴士 马六甲 → 吉隆坡 TBS',w:'Jue 17 · 14:30|周四17日 · 14:30',d:'Unas 2–2,5 h hasta la terminal TBS. Comprobad en el billete desde dónde sale (normalmente Melaka Sentral).|约2–2.5小时到 TBS。请在车票上确认上车点（通常是马六甲中央车站）。',f:[['De TBS a KLCC|TBS 到 KLCC','Grab 25–35 min|Grab 25–35分钟']],q:'Melaka Sentral'},
+buskl:{n:'Bus Malaca → KL TBS|巴士 马六甲 → 吉隆坡 TBS',w:'Jue 17 · 16:30|周四17日 · 16:30',d:'KKKL Express (Executive 2+1) desde Melaka Sentral. Unas 2–2,5 h hasta la terminal TBS. Estad en el mostrador 30 min antes con los pasaportes.|KKKL Express（行政座 2+1）从马六甲中央车站出发，约2–2.5小时到 TBS。请提前30分钟带护照到柜台。',f:[['De TBS a KLCC|TBS 到 KLCC','Grab 25–35 min|Grab 25–35分钟']],q:'Melaka Sentral'},
 cili:{n:'Cili Kampung (Suria KLCC)|Cili Kampung（Suria KLCC）',w:'Jue 17 · cena chula|周四17日 · 特色晚餐',d:'Comida malaya casera y auténtica, servicio rápido, dentro de Suria KLCC a pie del hotel. Después, Torres Petronas iluminadas.|地道家常马来菜，上菜快，就在 Suria KLCC，从酒店步行可到。饭后看亮灯的双子塔。',f:[['Alternativa|备选','Serai (KLCC), platos para compartir|Serai（KLCC），适合分享的拼盘']],q:'Cili Kampung Suria KLCC'},
 petronas:{n:'Torres Petronas y parque KLCC|双子塔和 KLCC 公园',w:'Jue 17 y todos los días|周四17日及每天',d:'Al lado del hotel. Gran parque infantil y piscina poco profunda para niños; de noche, las torres iluminadas.|就在酒店旁。有大型儿童乐园和浅水戏水池；晚上双子塔亮灯。',f:[['Precio|价格','Gratis|免费'],['Horario|时间','7:00–22:00'],['Ojo|注意','La zona de agua suele cerrar los lunes|戏水区通常周一关闭']],q:'KLCC Park playground'},
 lake:{n:'Jardín Botánico Perdana|Perdana 植物园',w:'Vie 18 · mañana|周五18日 · 上午',d:'El gran parque verde de KL, con caminos llanos para carrito y trenecito que recorre el jardín. Aquí están el Bird Park y el parque de mariposas.|吉隆坡的大型绿地，道路平坦适合婴儿车，还有园内观光小火车。飞禽公园和蝴蝶公园都在这里。',f:[['Trenecito|观光车','RM 6 adulto, RM 2 niño|成人 RM 6，儿童 RM 2'],['Horario|时间','7:00–20:00']],q:'Perdana Botanical Garden'},
@@ -235,8 +247,8 @@ outlets:{n:'Genting Highlands Premium Outlets|云顶名牌折扣店',w:'Lun 21 �
 plane:{n:'Vuelo AK721 a Singapur|AK721 航班飞新加坡',w:'Mar 22 · 19:35|周二22日 · 19:35',d:'AirAsia sale de KLIA Terminal 2. Llegada a Singapur a las 20:55.|亚航从吉隆坡国际机场第二航站楼出发，20:55抵达新加坡。',f:[['Confirmación|确认号','JGRZ2N']],q:'KLIA Terminal 2'}
 };
 const CR={bus707:'ZKang123 · CC BY-SA 4.0',mahkota:'Chongkian · CC BY-SA 4.0',river:'Vmenkov · CC BY-SA 3.0',chefwan:'Chongkian · CC BY-SA 4.0',dutch:'Slleong · CC BY 1.0',stpaul:'Chongkian · CC BY-SA 4.0',ricebal:'Yun Huang Yong · CC BY 2.0',buskl:'*angys* · CC BY-SA 4.0',cili:'James Kerwin · CC BY 2.0',petronas:'Ahmad Rithauddin · CC BY 2.0',lake:'Renek78 · CC0',bird:'V. Argenberg · CC BY 4.0',butterfly:'Gryffindor · CC BY-SA 3.0',madam:'Meandkancil2020 · CC BY-SA 4.0',aquaria:'Phalinn Ooi · CC BY 2.0',pavilion:'*angys* · CC BY-SA 4.0',alor:'IQRemix · CC BY-SA 2.0',monorail:'S5A-0043 · CC BY 4.0',serai:'ZhengZhou · CC BY-SA 4.0',genting:'Micolash · CC BY-SA 4.0',sky:'Chongkian · CC BY-SA 4.0',skyave:'Chongkian · CC BY-SA 4.0',outlets:'Chongkian · CC BY-SA 4.0',plane:'Zhou Guanhuai · CC BY-SA 4.0'};
-const swiss={h:'Swiss-Garden Hotel Melaka',a:'T2-4, The Shore @ Melaka River',lines:[['Check-in|入住','desde 15:00|15:00起'],['Check-out|退房','antes de 12:00|12:00前'],['Confirmación|确认号','6833867340'],['Teléfono|电话','+60 6-288 3131']]};
-const star={h:'Star at KLCC',a:'1 Jalan Yap Kwan Seng, Kuala Lumpur',lines:[['Check-in|入住','jue 17, desde 15:00|17日周四 15:00起'],['Check-out|退房','mar 22, antes de 12:00|22日周二 12:00前'],['Noches|晚数','5']]};
+const swiss={h:'Swiss-Garden Hotel Melaka',doc:'swiss',a:'T2-4, The Shore @ Melaka River',lines:[['Check-in|入住','desde 15:00|15:00起'],['Check-out|退房','antes de 12:00|12:00前'],['Confirmación|确认号','6833867340'],['Teléfono|电话','+60 6-288 3131']]};
+const star={h:'Star at KLCC',doc:'star',a:'1 Jalan Yap Kwan Seng, Kuala Lumpur',lines:[['Check-in|入住','jue 17, desde 15:00|17日周四 15:00起'],['Check-out|退房','mar 22, antes de 12:00|22日周二 12:00前'],['Noches|晚数','5']]};
 const WX={
 sg:{c:'Singapur|新加坡',lo:25,hi:31,d:'Calor húmedo y algún chubasco.|湿热，偶有阵雨。',w:'Ropa cómoda para el bus y una capa para el aire acondicionado.|穿舒适衣服坐巴士，带一件外套应对空调。'},
 mel:{c:'Malaca|马六甲',lo:24,hi:31,d:'Calor húmedo, chubascos posibles por la tarde.|湿热，下午可能有阵雨。',w:'Ropa ligera, gorra, protector solar y paraguas plegable.|轻薄衣物、帽子、防晒霜和折叠伞。'},
@@ -256,12 +268,12 @@ const D=[
 {d:'2026-12-15',n:15,w:'Mar|周二',city:'Preparar|准备',c:'grey',title:'Hacer las maletas|收拾行李',wx:'sg',pack:1},
 {d:'2026-12-16',n:16,w:'Mié|周三',city:'Malaca|马六甲',c:'red',title:'Llegada a Malaca y cumple de Leo|抵达马六甲，Leo 生日',wx:'mel',stay:swiss,
  s:[['07:35','Salida de 80 Dakota Crescent|从 Dakota Crescent 80号出发','Grab a Bugis MRT, salida A: unos 10–15 min (S$ 12–15). En MRT serían unos 25 min con transbordo en Paya Lebar.|搭 Grab 到武吉士地铁站 A 出口，约10–15分钟（12–15新元）。坐地铁约25分钟，需在巴耶利峇换乘。','','','',45],
-  ['08:00','Bugis MRT, salida A|武吉士地铁站 A 出口','Punto de recogida del bus 707. Llegad con 30 min de margen.|707 巴士上车点，提前30分钟到。','','','bus707',0],
-  ['08:30','Bus 707 a Malaca|707 巴士去马六甲','Frontera en Woodlands y Johor: bajáis con pasaportes.|在兀兰和柔佛过关，要带护照下车。','','','',0],
+  ['08:00','Bugis MRT, salida A|武吉士地铁站 A 出口','Desde la salida A, 300 m a pie hasta el mostrador de 707 en Queen Street Bus Terminal. Hay que hacer check-in 30 min antes.|从 A 出口步行300米到 Queen Street 巴士总站的 707 柜台，需提前30分钟办理登记。','','','bus707',0,'bus707'],
+  ['08:30','Bus 707 a Malaca|707 巴士去马六甲','Asientos 3A, 3B y 3C. Frontera en Woodlands y Johor: bajáis con pasaportes.|座位 3A、3B、3C。在兀兰和柔佛过关，要带护照下车。','','','',0,'bus707'],
   ['13:15','Llegada al Hatten Hotel|抵达 Hatten 酒店','El bus os deja en Bandar Hilir. Mahkota Parade está al lado.|巴士停在 Bandar Hilir，Mahkota Parade 商场就在旁边。','','','',0],
   ['13:30','Comida en Mahkota Parade|在 Mahkota Parade 午餐','Patio de comidas y restaurantes con aire acondicionado, sin cargar maletas lejos.|有空调的美食广场和餐厅，不用拖着行李走远。','','','',70],
   ['14:15','Fiesta de cumple en Kidzoona|在 Kidzoona 开生日派对','Coches para montar, bolas y tobogán. Ideal para que Leo se desfogue tras el bus.|可驾驶的小汽车、球池和滑梯。坐完巴士正好让 Leo 尽情玩。','¡Cumple 3 años!|3岁生日！','bday','mahkota',60],
-  ['15:15','Grab al Swiss-Garden|搭 Grab 到 Swiss-Garden','Unos 10 min (RM 8–12). Check-in y siesta.|约10分钟（RM 8–12）。入住、午睡。','','','',12],
+  ['15:15','Grab al Swiss-Garden|搭 Grab 到 Swiss-Garden','Unos 10 min (RM 8–12). Check-in y siesta. Piden un depósito de RM 100 con tarjeta y la tasa turística (RM 10).|约10分钟（RM 8–12）。入住、午睡。需用信用卡付 RM 100 押金和旅游税 RM 10。','','','',12,'swiss'],
   ['17:30','Crucero por el río|游船','Embarque en Taman Rempah, cerca del hotel.|在香料园码头上船，离酒店近。','','','river',85],
   ['18:30','Cena de cumpleaños con tarta|生日晚餐和蛋糕','Pedid que saquen la tarta al final.|请餐厅最后把蛋糕端出来。','Tarta: ver recordatorios|蛋糕：见提醒','bday','chefwan',150],
   ['19:45','Paseo corto en trishaw iluminado|坐彩灯三轮车兜一圈','Se negocia antes: aprox. RM 40–50 la media hora. A la cama sobre las 20:30.|上车前议价，半小时约 RM 40–50。20:30左右睡觉。','','','dutch',45]],
@@ -271,13 +283,14 @@ const D=[
 {d:'2026-12-17',n:17,w:'Jue|周四',city:'Malaca → KL|马六甲 → 吉隆坡',c:'amber',title:'Rumbo a Kuala Lumpur|前往吉隆坡',wx:'mel',stay:star,
  s:[['08:30','Desayuno tranquilo|悠闲早餐','','','','',40],
   ['09:30','Plaza Holandesa y A Famosa|荷兰红屋广场和法摩沙','Llano y antes del calor. St. Paul tiene escaleras: portabebés.|地面平坦，趁天凉去。圣保罗山有台阶，用背带。','','','stpaul',0],
-  ['11:45','Check-out|退房','','','','',0],
+  ['11:45','Check-out|退房','Pedid en recepción que os guarden las maletas hasta la tarde.|请前台寄存行李到下午。','','','',0],
   ['12:00','Comida: chicken rice balls|午餐：鸡饭粒','','','','ricebal',60],
-  ['13:45','Grab a la estación|搭 Grab 到车站','Unos 15–20 min (RM 12–18). Confirmad en el billete el punto de salida.|约15–20分钟（RM 12–18）。请在车票上确认上车点。','','','',15],
-  ['14:30','Bus a KL TBS|巴士到吉隆坡 TBS','','','','buskl',0],
-  ['17:00','Grab de TBS a KLCC|从 TBS 搭 Grab 到 KLCC','Unos 25–35 min (RM 25–35).|约25–35分钟（RM 25–35）。','','','',30],
-  ['17:45','Check-in en Star at KLCC|入住 Star at KLCC','','','','',0],
-  ['19:00','Cena malaya en Cili Kampung|在 Cili Kampung 吃马来菜','Paseo después por el parque para ver las torres iluminadas. Vuelta a las 20:30.|饭后在公园散步看亮灯的双子塔，20:30回酒店。','','','cili',120]],
+  ['13:15','Tarde tranquila en Mahkota Parade|在 Mahkota Parade 悠闲度过下午','Con aire acondicionado y Kidzoona, o siesta en el lobby del hotel. Recoged las maletas hacia las 15:15.|有空调和 Kidzoona，也可以在酒店大堂午睡。15:15左右取行李。','','','',30],
+  ['15:30','Grab a Melaka Sentral|搭 Grab 到马六甲中央车站','Unos 15–20 min (RM 12–18). Mostrador de KKKL Express 30 min antes con los pasaportes; puede haber una tasa de terminal.|约15–20分钟（RM 12–18）。提前30分钟带护照到 KKKL Express 柜台，车站可能收设施费。','','','',15],
+  ['16:30','Bus KKKL Express a KL TBS|KKKL 快车到吉隆坡 TBS','Asientos A, 1 y 2 (Executive 2+1).|座位 A、1、2（行政座 2+1）。','','','buskl',0,'buskl'],
+  ['18:45','Grab de TBS a KLCC|从 TBS 搭 Grab 到 KLCC','Unos 25–35 min (RM 25–35).|约25–35分钟（RM 25–35）。','','','',30],
+  ['19:30','Check-in en Star at KLCC|入住 Star at KLCC','','','','',0,'star'],
+  ['20:00','Cena rápida en Cili Kampung|在 Cili Kampung 简单晚餐','Más tarde de lo previsto por el bus: algo rápido y a la cama. Las torres iluminadas se ven de camino.|因巴士时间比原计划晚：简单吃点就睡。路上就能看到亮灯的双子塔。','','','cili',120]],
  eat:[['Cili Kampung (Suria KLCC)|Cili Kampung（Suria KLCC）','Malaya auténtica, a pie del hotel.|地道马来菜，步行可到。','Cili Kampung Suria KLCC'],['Serai (KLCC)|Serai（KLCC）','Alternativa malaya para compartir.|马来菜备选，适合分享。','Serai KLCC'],['Famosa Chicken Rice Ball|Famosa 鸡饭粒','Comida en Malaca antes del bus.|上车前在马六甲吃午饭。','Famosa Chicken Rice Ball Melaka']],
  k:['Billetes de bus a mano|准备好巴士票','Snacks y pañales en la mochila de mano|随身包放零食和尿布']},
 {d:'2026-12-18',n:18,w:'Vie|周五',city:'KL|吉隆坡',c:'blue',title:'Jardines, pájaros y mariposas|植物园、飞禽和蝴蝶',wx:'kl',stay:star,
@@ -318,17 +331,17 @@ const D=[
   ['18:30','Cena ligera cerca del hotel|在酒店附近简单晚餐','','','','',80]],
  eat:[['SkyAvenue|SkyAvenue','Patio de comidas y restaurantes arriba.|山顶的美食广场和餐厅。','SkyAvenue Genting food'],['Suria KLCC|Suria KLCC','Cena rápida al volver.|回来后简单晚餐。','Suria KLCC']],
  k:['Chaquetas para todos|每人一件外套','Compras: el outlet es al final, sin cargar bolsas arriba|购物放在最后，免得在山上提袋子']},
-{d:'2026-12-22',n:22,w:'Mar|周二',city:'KL → SG|吉隆坡 → 新加坡',c:'blue',title:'Vuelta a casa|回家',wx:'kl',stay:{h:'AirAsia AK721',a:'KUL 19:35 → SIN 20:55 · 1h 20m',lines:[['Confirmación|确认号','JGRZ2N'],['Aeropuerto|机场','KLIA Terminal 2|吉隆坡国际机场第二航站楼']]},
+{d:'2026-12-22',n:22,w:'Mar|周二',city:'KL → SG|吉隆坡 → 新加坡',c:'blue',title:'Vuelta a casa|回家',wx:'kl',stay:{h:'AirAsia AK721',doc:'plane',a:'KUL 19:35 → SIN 20:55 · 1h 20m',lines:[['Llegada|到达','Changi T4|樟宜机场 T4'],['Confirmación|确认号','JGRZ2N'],['Aeropuerto|机场','KLIA Terminal 2|吉隆坡国际机场第二航站楼']]},
  s:[['09:30','Piscina del hotel o parque KLCC|酒店泳池或 KLCC 公园','','','','',0],
   ['11:45','Check-out y maletas en consigna|退房，行李寄存','','','','',0],
   ['12:30','Comida y siesta corta|午餐和小睡','En Suria KLCC.|在 Suria KLCC。','','','',70],
   ['15:45','Salida al aeropuerto|前往机场','Grab directo (unos 60 min, RM 80–100) o KLIA Ekspres desde KL Sentral.|直接搭 Grab（约60分钟，RM 80–100），或从中央车站搭机场快线。','Salid antes de las 16:00|16:00前出发','warn','',90],
-  ['17:30','Facturación en KLIA T2|在第二航站楼办理登机','','','','',0],
-  ['19:35','Vuelo a Singapur|飞往新加坡','','','','plane',0]],
+  ['17:30','Facturación en KLIA T2|在第二航站楼办理登机','Solo equipaje de mano: 7 kg por persona entre mochila y maleta pequeña (Mateo no tiene). El carrito se factura gratis en el mostrador.|只有手提行李：每人共7公斤（Mateo 没有额度）。婴儿车在柜台免费托运。','Sin maleta facturada|没有托运行李','warn','',0,'plane'],
+  ['19:35','Vuelo a Singapur|飞往新加坡','Llegada a Changi T4 a las 20:55.|20:55抵达樟宜机场 T4。','','','plane',0,'plane']],
  eat:[['Suria KLCC|Suria KLCC','Comida antes de ir al aeropuerto.|去机场前午餐。','Suria KLCC']],
- k:['Check-in online AirAsia|亚航网上值机','Pasaportes e ID cards|护照和身份证']}
+ k:['Check-in online AirAsia|亚航网上值机','Equipaje: solo de mano, 7 kg por persona. Pesad las maletas antes de salir del hotel.|行李：只有手提，每人7公斤。离开酒店前称一下。','Pasaportes e ID cards|护照和身份证']}
 ];
-const FIXED=[['star','Star at KLCC','5 noches|5晚',520],['swiss','Swiss-Garden Melaka','1 noche|1晚',90],['bsg','Bus 707 Singapur → Malaca|707 巴士 新加坡 → 马六甲','',100],['bkl','Bus Malaca → KL|巴士 马六甲 → 吉隆坡','',30]];
+const FIXED=[['star','Star at KLCC','5 noches|5晚',520],['swiss','Swiss-Garden Melaka','1 noche|1晚',90],['bsg','Bus 707 Singapur → Malaca|707 巴士 新加坡 → 马六甲','',94],['bkl','Bus Malaca → KL|巴士 马六甲 → 吉隆坡','',23]];
 const RT=[[],['80 Dakota Crescent Singapore','Bugis MRT Station Exit A','Hatten Hotel Melaka','Swiss-Garden Hotel Melaka'],['Swiss-Garden Hotel Melaka','A Famosa Melaka','Melaka Sentral','Terminal Bersepadu Selatan','Star at KLCC Kuala Lumpur'],['Star at KLCC Kuala Lumpur','KL Bird Park','Kuala Lumpur Butterfly Park','KLCC Park'],['Star at KLCC Kuala Lumpur','Aquaria KLCC','Pavilion Kuala Lumpur','Jalan Alor'],['Star at KLCC Kuala Lumpur','Bukit Bintang Monorail Station','KL Sentral','KLCC Park'],['Star at KLCC Kuala Lumpur','Awana SkyWay Sky Sentral','SkyAvenue Genting','Star at KLCC Kuala Lumpur'],['Star at KLCC Kuala Lumpur','KLIA Terminal 2']];
 
 let cur=0,fsel=-1,cur2='SGD',st={packed:{},act:{},fly:null},db=null,pending=false;
@@ -343,6 +356,8 @@ const nf=v=>Math.round(v).toLocaleString(L?'zh-CN':'es-ES');
 const rm=v=>'RM '+nf(v),sg=v=>'S$ '+nf(v);
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isNaN(n)?null:n};
 const links=p=>`<div class="links">${p.buy?`<a class="buy" href="${p.buy}" target="_blank" rel="noopener">${t(UI.buy)}</a>`:''}<a href="${pics(p.q)}" target="_blank" rel="noopener">${t(UI.photos)}</a><a href="${map(p.q)}" target="_blank" rel="noopener">${t(UI.maps)}</a></div>`;
+const DOCN={bus707:'Billete bus 707|707 巴士票',buskl:'Billete bus a KL|去吉隆坡车票',swiss:'Reserva Swiss-Garden|Swiss-Garden 预订单',star:'Reserva Star at KLCC|Star at KLCC 预订单',plane:'Vuelo AK721|AK721 航班'};
+const docBtn=k=>{if(!k)return '';const h=HAVE.has(k);return `<button class="docbtn${h?'':' add'}" data-doc="${k}">${h?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>':'<b>＋</b>'}${h?'':t('Añadir|添加')+' '}${t(DOCN[k])}</button>`};
 const facts=p=>p.f.length?`<ul class="facts">${p.f.map(f=>`<li><span>${t(f[0])}:</span> ${t(f[1])}</li>`).join('')}</ul>`:'';
 function dayTotals(i){let b=0,a=0;(D[i].s||[]).forEach((r,j)=>{b+=r[6]||0;const v=num(st.act['d'+i+'-'+j]);if(v!=null)a+=v});return [b,a]}
 
@@ -435,11 +450,11 @@ function dayHTML(){
  return `<div class="day" style="--c:${C[x.c]}"><section>
   <div class="dh"><span class="pill">${L?`12月${x.n}日 ${t(x.w)}`:`${t(x.w)} ${x.n} dic`}</span><h2>${t(x.title)}</h2></div>
   ${wxHTML(x.wx)}
-  <ol class="sched">${x.s.map((r,j)=>{const p=P[r[5]],id='d'+cur+'-'+j,av=st.act[id]??'',an=num(av);return `<li><span class="t">${r[0]}</span><div class="what"><b>${t(r[1])}</b>${r[2]?`<p>${t(r[2])}</p>`:''}${p?`<p>${t(p.d)}</p>${facts(p)}`:''}${r[3]?`<span class="tag ${r[4]||''}">${t(r[3])}</span>`:''}${p?links(p):''}<div class="money"><span class="bud">${t(UI.bud)} ${rm(r[6]||0)} <span class="sgd">≈ ${sg((r[6]||0)/RATE)}</span></span><label>${t(UI.act)} RM <input id="${id}" data-a="${id}" inputmode="decimal" value="${av}" aria-label="${t(UI.act)} ${t(r[1])}"></label>${an!=null?`<span class="sgd">≈ ${sg(an/RATE)}</span>`:''}</div></div></li>`}).join('')}</ol>
+  <ol class="sched">${x.s.map((r,j)=>{const p=P[r[5]],id='d'+cur+'-'+j,av=st.act[id]??'',an=num(av);return `<li><span class="t">${r[0]}</span><div class="what"><b>${t(r[1])}</b>${r[2]?`<p>${t(r[2])}</p>`:''}${p?`<p>${t(p.d)}</p>${facts(p)}`:''}${r[3]?`<span class="tag ${r[4]||''}">${t(r[3])}</span>`:''}${docBtn(r[7])}${p?links(p):''}<div class="money"><span class="bud">${t(UI.bud)} ${rm(r[6]||0)} <span class="sgd">≈ ${sg((r[6]||0)/RATE)}</span></span><label>${t(UI.act)} RM <input id="${id}" data-a="${id}" inputmode="decimal" value="${av}" aria-label="${t(UI.act)} ${t(r[1])}"></label>${an!=null?`<span class="sgd">≈ ${sg(an/RATE)}</span>`:''}</div></div></li>`}).join('')}</ol>
   <p class="k" style="margin-top:12px"><b>${t(UI.bud)}</b> ${rm(b)} (≈ ${sg(b/RATE)}) · <b>${t(UI.act)}</b> ${rm(a)} (≈ ${sg(a/RATE)})</p>
   <div class="nav"><button id="prev">${t(UI.prev)}</button><button id="next" ${cur===D.length-1?'disabled':''}>${t(UI.nextd)}</button></div>
  </section><aside>
-  <div class="box"><h3>${x.stay.h}</h3><p class="k">${x.stay.a}</p>${x.stay.lines.map(l=>{const v=t(l[1]);return `<p><span class="k">${t(l[0])}:</span> <span class="${/^\d{6,}$|^[A-Z0-9]{6}$/.test(v)?'mono':''}">${v}</span></p>`}).join('')}<div class="links"><a class="buy" href="${route(RT[cur])}" target="_blank" rel="noopener">${t(UI.route)}</a></div></div>
+  <div class="box"><h3>${x.stay.h}</h3><p class="k">${x.stay.a}</p>${docBtn(x.stay.doc)}${x.stay.lines.map(l=>{const v=t(l[1]);return `<p><span class="k">${t(l[0])}:</span> <span class="${/^\d{6,}$|^[A-Z0-9]{6}$/.test(v)?'mono':''}">${v}</span></p>`}).join('')}<div class="links"><a class="buy" href="${route(RT[cur])}" target="_blank" rel="noopener">${t(UI.route)}</a></div></div>
   <div class="box"><h3>${t(UI.eat)}</h3><ul class="eat">${x.eat.map(e=>`<li><b>${t(e[0])}</b><p>${t(e[1])}</p><a href="${map(e[2])}" target="_blank" rel="noopener">${t(UI.maps)}</a> · <a href="${pics(e[2])}" target="_blank" rel="noopener">${t(UI.photos)}</a></li>`).join('')}</ul></div>
   <div class="box"><h3>${t(UI.before)}</h3><ul class="eat">${x.k.map(s=>`<li><p style="color:var(--ink)">${t(s)}</p></li>`).join('')}</ul>${x.links?`<div class="links">${x.links.map(l=>`<a class="buy" href="${l[1]}" target="_blank" rel="noopener">${t(l[0])}</a>`).join('')}</div>`:''}</div>
  </aside></div>`;
@@ -516,6 +531,33 @@ function weatherFX(k){
  box.classList.add('on');
  clearTimeout(box._t);box._t=setTimeout(()=>{if(id===fxRun)box.classList.remove('on')},DUR-450);
 }
+// ---- Documentos guardados solo en este móvil (IndexedDB) ----
+const idb=()=>new Promise((ok,ko)=>{const r=indexedDB.open('mys-docs',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const idbDo=(mode,fn)=>idb().then(db=>new Promise((ok,ko)=>{const tx=db.transaction('d',mode),st=tx.objectStore('d'),r=fn(st);tx.oncomplete=()=>ok(r&&r.result);tx.onerror=()=>ko(tx.error)}));
+let HAVE=new Set();
+idbDo('readonly',st=>st.getAllKeys()).then(k=>{HAVE=new Set(k||[]);render()}).catch(()=>{});
+const pick=k=>{const i=document.createElement('input');i.type='file';i.accept='application/pdf,image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;
+ await idbDo('readwrite',st=>st.put({name:f.name,type:f.type,blob:f},k));HAVE.add(k);render();openDoc(k)};i.click()};
+let pdfLib=null;
+async function openDoc(k){
+ if(!HAVE.has(k))return pick(k);
+ const v=document.getElementById('docv'),pg=document.getElementById('docvp');
+ document.getElementById('docvt').textContent=t(DOCN[k]);document.getElementById('docvs').textContent=t('Compartir|分享');document.getElementById('docvc').textContent=t('Cambiar|更换');v.dataset.k=k;pg.innerHTML=`<p class="msg">${t('Abriendo…|打开中…')}</p>`;v.hidden=false;
+ try{
+  const d=await idbDo('readonly',st=>st.get(k));
+  if(!/pdf/i.test(d.type)&&!/\.pdf$/i.test(d.name)){pg.innerHTML=`<img src="${URL.createObjectURL(d.blob)}" alt="">`;return}
+  if(!pdfLib){pdfLib=await import('./pdfjs/pdf.min.mjs');pdfLib.GlobalWorkerOptions.workerSrc='./pdfjs/pdf.worker.min.mjs'}
+  const doc=await pdfLib.getDocument({data:new Uint8Array(await d.blob.arrayBuffer())}).promise;
+  pg.innerHTML='';const W=Math.min(innerWidth,900)*Math.min(3,devicePixelRatio||1);
+  for(let n=1;n<=doc.numPages;n++){const page=await doc.getPage(n),vp0=page.getViewport({scale:1}),vp=page.getViewport({scale:W/vp0.width});
+   const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;pg.append(c);await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
+ }catch(e){pg.innerHTML=`<p class="msg">${t('No se ha podido abrir este archivo. Prueba a cambiarlo.|无法打开此文件，请尝试更换。')}</p>`}
+}
+document.getElementById('docvx').addEventListener('click',()=>{document.getElementById('docv').hidden=true;document.getElementById('docvp').innerHTML=''});
+document.getElementById('docvs').addEventListener('click',async()=>{const k=document.getElementById('docv').dataset.k;const d=await idbDo('readonly',st=>st.get(k));const f=new File([d.blob],d.name,{type:d.type});
+ if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=d.name;a.click()}});
+document.getElementById('docvc').addEventListener('click',()=>{const k=document.getElementById('docv').dataset.k;document.getElementById('docv').hidden=true;pick(k)});
+document.addEventListener('click',e=>{const b=e.target.closest('.docbtn');if(b)openDoc(b.dataset.doc)});
 function go(i){const prev=cur;cur=Math.max(0,Math.min(D.length-1,i));if(cur!==prev)weatherFX(D[cur].wx);render();window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;if(view()==='sitios'){fsel=+b.dataset.i;render();window.scrollTo({top:0,behavior:'smooth'})}else go(+b.dataset.i)});
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button.lang');if(!b)return;L=L?0:1;try{localStorage.setItem('mys-lang',L)}catch(_){}render()});
