@@ -166,6 +166,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media(prefers-color-scheme:dark){.tabbar a[aria-current=page]{color:#5fb3c6;background:rgba(95,179,198,.18)}}
 .tabbar button b{font-size:15px;font-weight:800;color:var(--ink);border:1.8px solid var(--mute);border-radius:8px;padding:2px 6px}
 .tabbar.mini{transform:translateY(4px)}
+.glass{transition:padding .3s,gap .3s,background .35s,box-shadow .35s,border-color .35s}
+.tabbar.mini .glass{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);box-shadow:0 2px 10px rgba(0,0,0,.05);-webkit-backdrop-filter:blur(3px) saturate(140%);backdrop-filter:blur(3px) saturate(140%)}
+@media(prefers-color-scheme:dark){.tabbar.mini .glass{background:rgba(40,44,50,.16);border-color:rgba(255,255,255,.08)}}
+.tabbar.mini a[aria-current=page]{background:rgba(15,76,92,.08)}
 .tabbar.mini a,.tabbar.mini button{min-height:38px;min-width:44px;padding:0 10px}
 .tabbar.mini span.lb{max-height:0;max-width:0;opacity:0}
 .tabbar.mini svg{width:20px;height:20px}
