@@ -128,6 +128,28 @@ aside{display:flex;flex-direction:column;gap:16px}
 .emc .links a.tel{background:#d32f2f;color:#fff;border-color:#d32f2f}
 .emw summary{font-weight:700;font-size:16px;cursor:pointer}
 .emw ul{margin:8px 0 0;padding-left:1.2em;font-size:14px}.emw li{margin:5px 0}
+.cap{max-width:860px;margin:0 auto}
+.cap h3{font-size:19px;margin:24px 0 10px}
+.capdays{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+.capdays button{all:unset;cursor:pointer;flex:none;padding:8px 14px;border-radius:999px;background:var(--card);font-weight:700;font-size:14px;color:var(--ink)}
+.capdays button[aria-pressed=true]{background:#0f4c5c;color:#fff}
+.capbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.capbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:12px;background:#0f4c5c;color:#fff;font-weight:700;font-size:15px}
+.capbtn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.capmsg{font-size:14px;color:var(--mute);margin:6px 0}
+.capgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.capgrid figure{position:relative;margin:0;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--card);display:grid;place-items:center;font-size:28px}
+.capgrid img,.capgrid video{width:100%;height:100%;object-fit:cover;display:block}
+.capgrid figure .x{all:unset;cursor:pointer;position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:14px;display:grid;place-items:center}
+.capgrid figure .play{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none}
+.capnote{width:100%;box-sizing:border-box;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px/1.4 inherit;font-family:inherit;padding:10px 12px}
+.capmont{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.capmont figure{margin:0;border-radius:14px;overflow:hidden;background:var(--card)}
+.capmont img,.capmont video{width:100%;display:block}
+.capmont figcaption{padding:8px 12px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.capmont figcaption button{all:unset;cursor:pointer;font-weight:700;color:#0f4c5c}
+.capbox{background:var(--card);border-radius:14px;padding:14px 16px;font-size:14px}
+.capbox ol{margin:6px 0 0;padding-left:1.2em}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:18px}
 .figs div{background:var(--card);border-radius:14px;padding:12px 14px}
 .figs b{display:block;font-size:22px;white-space:nowrap}
@@ -187,9 +209,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;align-items:flex-end;gap:10px;pointer-events:none;padding:0 max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .glass{pointer-events:auto;display:flex;align-items:center;background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 28px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.8);border-radius:999px;padding:4px;transition:padding .3s,gap .3s}
 @media(prefers-color-scheme:dark){.glass{background:rgba(40,44,50,.5);border-color:rgba(255,255,255,.14);box-shadow:0 8px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)}}
-.tabbar a,.tabbar button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;min-width:56px;padding:0 11px;border-radius:999px;font:600 11px/1.1 Figtree,"Noto Sans SC",system-ui,sans-serif;color:var(--mute);-webkit-tap-highlight-color:transparent;transition:min-height .3s,min-width .3s,padding .3s,background .2s}
+.tabbar a,.tabbar button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;min-width:0;padding:0 8px;border-radius:999px;font:600 10.5px/1.1 Figtree,"Noto Sans SC",system-ui,sans-serif;color:var(--mute);-webkit-tap-highlight-color:transparent;transition:min-height .3s,min-width .3s,padding .3s,background .2s}
 .tabbar .glass{min-width:0;flex-shrink:1}
-@media(max-width:360px){.tabbar a,.tabbar button{min-width:48px;padding:0 8px}.tabbar{gap:6px}}
+.tabbar button.lang{min-width:48px;padding:0 6px}.tabbar button.lang .lb{display:none}
+@media(max-width:374px){.tabbar a{min-width:36px;padding:0 6px}.tabbar a span.lb{display:none}.tabbar{gap:6px}}
 .tabbar span.lb{display:block;max-height:14px;max-width:120px;overflow:hidden;white-space:nowrap;transition:max-height .3s,max-width .3s,opacity .2s}
 .tabbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a[aria-current=page]{color:#0f4c5c;background:rgba(15,76,92,.12)}
@@ -287,7 +310,7 @@ const C={grey:'var(--grey)',red:'var(--red)',amber:'var(--amber)',blue:'var(--bl
 const UI={
  h1:'Malasia en familia|马来西亚家庭游|Malaysia family trip',
  sub:'15–22 dic · Singapur → Malaca → Kuala Lumpur → Genting → Singapur · con Leo y Mateo|12月15–22日 · 新加坡 → 马六甲 → 吉隆坡 → 云顶 → 新加坡 · 和 Leo、Mateo 一起|15–22 Dec · Singapore → Malacca → Kuala Lumpur → Genting → Singapore · with Leo and Mateo',
- tabs:['Itinerario|行程|Itinerary','Sitios|景点|Places','Presupuesto|预算|Budget','Emergencias|紧急|Emergency'],
+ tabs:['Itinerario|行程|Itinerary','Sitios|景点|Places','Presupuesto|预算|Budget','Emergencias|紧急|Emergency','Time capsule|时光胶囊|Time capsule'],
  days:'días|天|days',day1:'día|天|day',left:'para salir|后出发|to go',onroute:'¡en ruta!|旅途中！|on the road!',done:'Viaje hecho|旅行结束|Trip done',next:'¡hasta la próxima!|下次见！|until next time!',
  today:'Hoy|今天|Today',prev:'← Día anterior|← 前一天|← Previous day',nextd:'Día siguiente →|后一天 →|Next day →',photos:'Ver fotos|看照片|See photos',maps:'Mapa|地图|Map',buy:'Comprar entradas|买票|Buy tickets',before:'Recordatorios|提醒|Reminders',dec:'dic|12月|Dec',
  wx:'Clima típico de diciembre. Lo actualizaré con la previsión real hacia el 9–10 dic.|12月典型气候，12月9–10日左右会更新为实际预报。|Typical December weather. I’ll update it with the real forecast around 9–10 Dec.',wear:'Qué poneros|穿什么|What to wear',
@@ -539,8 +562,8 @@ function head(){
  document.documentElement.lang=['es','zh','en'][L];
  renderFoot();
  const v=view();
- const IC={'itinerario': '<svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="M5 8v8M10 6h10M10 12h10M10 18h10"/></svg>', 'sitios': '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>', 'emergencias': '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8.5v7M8.5 12h7"/></svg>', 'presupuesto': '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 15h2"/></svg>'};
- document.getElementById('tabs').innerHTML=`<div class="glass">${[['itinerario',0],['presupuesto',2],['emergencias',3]].map(([k,i])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${IC[k]}<span class="lb">${t(UI.tabs[i])}</span></a>`).join('')}</div><div class="glass"><button class="lang" aria-label="Idioma / 语言 / Language"><b>${['中','EN','ES'][L]}</b><span class="lb">${['中文','English','Español'][L]}</span></button></div>`;
+ const IC={'itinerario': '<svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="M5 8v8M10 6h10M10 12h10M10 18h10"/></svg>', 'sitios': '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>', 'capsula': '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8.5 7l1.5-3h4l1.5 3"/><circle cx="12" cy="13.5" r="3.5"/></svg>', 'emergencias': '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8.5v7M8.5 12h7"/></svg>', 'presupuesto': '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 15h2"/></svg>'};
+ document.getElementById('tabs').innerHTML=`<div class="glass">${[['itinerario',0],['presupuesto',2],['emergencias',3],['capsula',4]].map(([k,i])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${IC[k]}<span class="lb">${t(UI.tabs[i])}</span></a>`).join('')}</div><div class="glass"><button class="lang" aria-label="Idioma / 语言 / Language"><b>${['中','EN','ES'][L]}</b><span class="lb">${['中文','English','Español'][L]}</span></button></div>`;
  document.getElementById('routeWrap').hidden=v!=='itinerario'&&v!=='sitios';
  const PL=v==='sitios';
  // en Sitios: primero «Todos», luego los días con sitios (el 15 es solo maletas)
@@ -652,8 +675,75 @@ function emHTML(){
  ${EMH.map(([c,hs])=>`<h3>${t('Hospitales · |医院 · |Hospitals · ')}${t(c)}</h3>${hs.map(h=>card(h.n,h.a,h.q,[h.tel&&[h.tel,'Urgencias 24 h|24小时急诊|24 h emergency'],h.tel2&&[h.tel2,'Ambulancia|救护车|Ambulance']].filter(Boolean),[],h.p)).join('')}`).join('')}
  <h3>${t('Qué pasa si…|如果…怎么办|What if…')}</h3>${EMW.map(([h,l])=>`<details class="emc emw"><summary>${t(h)}</summary><ul>${l.map(x=>`<li>${t(x)}</li>`).join('')}</ul></details>`).join('')}
  <p class="sub" style="font-size:13px;margin-top:16px">${t('Datos de las webs oficiales (dic 2026); comprobad los teléfonos antes del viaje. Esto no sustituye el consejo de un médico.|资料来自官方网站（2026年12月），出发前请再核对电话。以上内容不能代替医生的建议。|Details from official websites (Dec 2026); check the numbers before the trip. This does not replace a doctor’s advice.')}</p></div>`}
-function view(){const h=(location.hash||'#itinerario').slice(1);return ['itinerario','presupuesto','emergencias'].includes(h)?h:'itinerario'}
-function render(){pending=false;head();const v=view();document.getElementById('view').innerHTML=v==='itinerario'?dayHTML():v==='sitios'?placesHTML():v==='emergencias'?emHTML():budHTML()}
+
+// ---- Time capsule: fotos y vídeos en el repo PRIVADO malasia-capsula ----
+const CAPAPI='https://api.github.com/repos/albertomirandaordono-maker/malasia-capsula/contents/';
+const CAPMAX=45*1024*1024;
+let capDay=null,capBusy=false;
+const capdb=()=>new Promise((ok,ko)=>{const r=indexedDB.open('mys-caps',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const capGet=k=>capdb().then(db=>new Promise(ok=>{const q=db.transaction('f').objectStore('f').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})).catch(()=>null);
+const capPut=(k,v)=>capdb().then(db=>new Promise(ok=>{const tx=db.transaction('f','readwrite');tx.objectStore('f').put(v,k);tx.oncomplete=ok;tx.onerror=ok})).catch(()=>{});
+const capH=(raw)=>({Authorization:'Bearer '+tok,Accept:raw?'application/vnd.github.raw':'application/vnd.github+json'});
+const capEnc=p=>p.split('/').map(encodeURIComponent).join('/');
+async function capList(dir){const r=await fetch(CAPAPI+capEnc(dir)+'?t='+Date.now(),{headers:capH(),cache:'no-store'});if(r.status===404)return [];if(!r.ok)throw new Error(r.status);const j=await r.json();return Array.isArray(j)?j.filter(x=>x.type==='file'&&!x.name.startsWith('.')):[]}
+async function capBlob(it){const k=it.path+'@'+it.sha;let b=await capGet(k);if(b)return b;const r=await fetch(CAPAPI+capEnc(it.path),{headers:capH(1)});if(!r.ok)throw new Error(r.status);b=await r.blob();capPut(k,b);return b}
+const capB64=blob=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=()=>ko(fr.error);fr.readAsDataURL(blob)});
+async function capShrink(file){try{const bm=await createImageBitmap(file);const m=2560,sc=Math.min(1,m/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.86))}catch(e){return file}}
+async function capPutFile(path,blob,msg,sha){const body={message:msg,content:await capB64(blob)};if(sha)body.sha=sha;const r=await fetch(CAPAPI+capEnc(path),{method:'PUT',headers:{...capH(),'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()}
+const isVid=n=>/\.(mp4|mov|m4v|webm)$/i.test(n);
+const capDays=()=>D.filter(x=>x.d);
+function capHTML(){
+ const ds=capDays();if(!capDay){const td=new Date().toISOString().slice(0,10);capDay=(ds.find(x=>x.d===td)||ds[1]||ds[0]).d}
+ const x=ds.find(y=>y.d===capDay);
+ return `<div class="cap"><h2>${t('Time capsule|时光胶囊|Time capsule')}</h2><p class="sub">${t('Subid aquí las fotos y vídeos de cada día. Se guardan en un repositorio privado de GitHub: solo vosotros (con la clave) y yo podemos verlos.|把每天的照片和视频传到这里。它们保存在私人 GitHub 仓库里：只有你们（用密钥）和我能看到。|Upload each day’s photos and videos here. They’re stored in a private GitHub repository: only you (with the key) and I can see them.')}</p>
+ <div class="capdays" style="margin-top:14px">${ds.map(y=>`<button data-capday="${y.d}" aria-pressed="${y.d===capDay}">${L===1?`12月${y.n}日`:`${t(y.w)} ${y.n}`}</button>`).join('')}</div>
+ <h3>${L===1?`12月${x.n}日 · ${t(x.title)}`:`${t(x.w)} ${x.n} · ${t(x.title)}`}</h3>
+ <div class="capbar"><label class="capbtn">📷 ${t('Añadir fotos y vídeos|添加照片和视频|Add photos and videos')}<input id="capin" type="file" accept="image/*,video/*" multiple hidden></label></div>
+ <p class="capmsg" id="capmsg"></p>
+ <div class="capgrid" id="capgrid"></div>
+ <h3>${t('Notas del día|当天笔记|Notes of the day')}</h3>
+ <textarea class="capnote" id="capnote" placeholder="${t('Lo que no queréis olvidar: frases de Leo, momentos, sabores…|不想忘记的事：Leo 说的话、瞬间、味道…|What you don’t want to forget: things Leo said, moments, flavours…')}"></textarea>
+ <div class="capbar"><button class="capbtn sec" id="capsave">💾 ${t('Guardar notas|保存笔记|Save notes')}</button></div>
+ <h3>${t('Montajes|合集|Montages')}</h3>
+ <div class="capmont" id="capmont"><p class="capmsg">${t('Todavía no hay montajes.|还没有合集。|No montages yet.')}</p></div>
+ <div class="capbox" style="margin-top:14px"><b>${t('Cómo pedir un montaje|如何制作合集|How to ask for a montage')}</b><ol><li>${t('Subid las fotos y vídeos del día aquí.|把当天的照片和视频传到这里。|Upload the day’s photos and videos here.')}</li><li>${t('En el chat con Claude, pedid por ejemplo: «haz el collage y el vídeo del día 16».|在和 Claude 的对话里说，比如：「做16日的拼图和视频」。|In the chat with Claude, ask for example: “make the collage and video for day 16”.')}</li><li>${t('Lo combino con el itinerario (sitios, mapa, iconos) y aparece aquí, en Montajes.|我会结合行程（地点、地图、图标）来做，做好后出现在这里的「合集」里。|I combine them with the itinerary (places, map, icons) and they appear here, under Montages.')}</li></ol></div></div>`}
+let capItems=[];
+async function capLoad(){
+ const msg=document.getElementById('capmsg'),grid=document.getElementById('capgrid');if(!grid)return;
+ if(!tok){msg.innerHTML=t('Falta la clave: ponla abajo del todo («Poner clave para compartir»). Tiene que tener acceso también al repositorio <b>malasia-capsula</b>.|缺少密钥：请在页面最下面设置。密钥也需要有 <b>malasia-capsula</b> 仓库的权限。|The key is missing: set it at the very bottom. It also needs access to the <b>malasia-capsula</b> repository.');return}
+ msg.textContent=t('Cargando…|加载中…|Loading…');
+ try{
+  const [items,mont]=await Promise.all([capList('fotos/'+capDay),capList('montajes')]);
+  capItems=items.filter(i=>i.name!=='notas.md');const note=items.find(i=>i.name==='notas.md');
+  msg.textContent=capItems.length?t(capItems.length+' archivos|'+capItems.length+' 个文件|'+capItems.length+' files'):t('Aún no hay nada de este día.|这一天还没有内容。|Nothing for this day yet.');
+  grid.innerHTML=capItems.map((it,i)=>`<figure data-i="${i}">${isVid(it.name)?'🎬':'🖼️'}<button class="x" data-del="${i}" aria-label="Borrar">✕</button></figure>`).join('');
+  const ta=document.getElementById('capnote');if(note&&ta){ta.dataset.sha=note.sha;capBlob(note).then(b=>b.text()).then(x=>{if(!ta.value)ta.value=x})}
+  for(const [i,it] of capItems.entries()){const fg=grid.querySelector(`figure[data-i="${i}"]`);if(isVid(it.name)){fg.dataset.vid=1;fg.insertAdjacentHTML('beforeend','<span class="play">▶</span>');continue}capBlob(it).then(b=>{if(fg.isConnected){fg.firstChild.remove();fg.insertAdjacentHTML('afterbegin',`<img src="${URL.createObjectURL(b)}" alt="">`)}}).catch(()=>{})}
+  const mm=mont.filter(x=>/\.(jpe?g|png|mp4|webm)$/i.test(x.name)).sort((a,b)=>b.name.localeCompare(a.name));
+  const mb=document.getElementById('capmont');
+  if(mm.length){mb.innerHTML=mm.map((it,i)=>`<figure data-m="${i}"><div class="capmsg" style="padding:30px;text-align:center">${t('Cargando…|加载中…|Loading…')}</div><figcaption><span>${it.name.replace(/\.[^.]+$/,'').replace(/[-_]/g,' ')}</span><button data-share="${i}">${t('Compartir|分享|Share')}</button></figcaption></figure>`).join('');
+   mm.forEach((it,i)=>capBlob(it).then(b=>{const fg=mb.querySelector(`figure[data-m="${i}"]`);if(!fg)return;const u=URL.createObjectURL(b);fg.firstChild.outerHTML=isVid(it.name)?`<video src="${u}" controls playsinline preload="metadata"></video>`:`<img src="${u}" alt="">`;fg.dataset.name=it.name;fg._blob=b}).catch(()=>{}))}
+ }catch(e){msg.innerHTML=String(e.message)==='404'||String(e.message)==='403'||String(e.message)==='401'?t('La clave no tiene acceso al repositorio privado <b>malasia-capsula</b>. Edita el token en GitHub y añádelo (permiso «Contents: Read and write»).|密钥没有私人仓库 <b>malasia-capsula</b> 的权限。请在 GitHub 编辑令牌，加上这个仓库（Contents：读写）。|The key has no access to the private repository <b>malasia-capsula</b>. Edit the token on GitHub and add it (“Contents: Read and write”).'):t('No se ha podido cargar. ¿Hay conexión?|加载失败，有网络吗？|Couldn’t load. Are you online?')}
+}
+async function capUpload(files){
+ if(capBusy||!files.length)return;capBusy=true;const msg=document.getElementById('capmsg');let ok=0,big=0,fail=0;
+ for(const [i,f] of [...files].entries()){
+  msg.textContent=t(`Subiendo ${i+1} de ${files.length}…|正在上传第 ${i+1}/${files.length} 个…|Uploading ${i+1} of ${files.length}…`);
+  try{const v=/^video\//.test(f.type)||isVid(f.name);const b=v?f:await capShrink(f);if(b.size>CAPMAX){big++;continue}
+   const ext=v?(f.name.match(/\.[^.]+$/)||['.mp4'])[0].toLowerCase():'.jpg';const ts=new Date(f.lastModified||Date.now());const stamp=ts.toTimeString().slice(0,8).replace(/:/g,'');
+   await capPutFile(`fotos/${capDay}/${stamp}-${Math.random().toString(36).slice(2,6)}${ext}`,b,'Time capsule '+capDay);ok++}catch(e){fail++}}
+ capBusy=false;await capLoad();
+ msg.textContent=t(`Subidos: ${ok}.|已上传：${ok} 个。|Uploaded: ${ok}.`)+(big?' '+t(`${big} vídeo(s) demasiado grandes (máx. 45 MB): recortadlos o mandádmelos por el chat.|${big} 个视频太大（最大 45 MB）：请剪短，或者在对话里发给我。|${big} video(s) too big (max 45 MB): trim them or send them to me in the chat.`):'')+(fail?' '+t(`${fail} con error, probad otra vez.|${fail} 个失败，请再试一次。|${fail} failed, try again.`):'')}
+document.addEventListener('change',e=>{if(e.target.id==='capin'){capUpload(e.target.files);e.target.value=''}});
+document.addEventListener('click',async e=>{
+ const d=e.target.closest('[data-capday]');if(d){capDay=d.dataset.capday;render();return}
+ const x=e.target.closest('[data-del]');if(x){const it=capItems[+x.dataset.del];if(!it||!confirm(t('¿Borrar este archivo de la time capsule?|要从时光胶囊删除这个文件吗？|Delete this file from the time capsule?')))return;await fetch(CAPAPI+capEnc(it.path),{method:'DELETE',headers:{...capH(),'Content-Type':'application/json'},body:JSON.stringify({message:'Borrar '+it.name,sha:it.sha})});capLoad();return}
+ const fg=e.target.closest('.capgrid figure');if(fg){const it=capItems[+fg.dataset.i];if(!it)return;try{const b=await capBlob(it);const u=URL.createObjectURL(b);if(fg.dataset.vid){fg.innerHTML=`<video src="${u}" controls autoplay playsinline></video>`}else window.open(u,'_blank')}catch(_){}return}
+ if(e.target.id==='capsave'){const ta=document.getElementById('capnote');const msg=document.getElementById('capmsg');try{const j=await capPutFile(`fotos/${capDay}/notas.md`,new Blob([ta.value],{type:'text/markdown'}),'Notas '+capDay,ta.dataset.sha);ta.dataset.sha=j.content.sha;msg.textContent=t('Notas guardadas.|笔记已保存。|Notes saved.')}catch(_){msg.textContent=t('No se han podido guardar las notas.|笔记保存失败。|Couldn’t save the notes.')}return}
+ const sh=e.target.closest('[data-share]');if(sh){const fg2=sh.closest('figure');const b=fg2&&fg2._blob;if(!b)return;const file=new File([b],fg2.dataset.name,{type:b.type||(isVid(fg2.dataset.name)?'video/mp4':'image/jpeg')});if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(()=>{});else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click()}}
+});
+function view(){const h=(location.hash||'#itinerario').slice(1);return ['itinerario','presupuesto','emergencias','capsula'].includes(h)?h:'itinerario'}
+function render(){pending=false;head();const v=view();document.getElementById('view').innerHTML=v==='itinerario'?dayHTML():v==='sitios'?placesHTML():v==='emergencias'?emHTML():v==='capsula'?capHTML():budHTML();if(v==='capsula')capLoad()}
 
 // ---- Animación sutil del tiempo al cambiar de día (sobre fondo transparente) ----
 const FX={
